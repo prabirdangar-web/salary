@@ -22,6 +22,9 @@
 </script>
 <title>Taldangra Fulmati High School [H.S.] - Salary Portal</title>
 <style>
+  /* QR code on certificates */
+  .qr-box { text-align:center; flex:0 0 auto; }
+  .qr-box img { width:78px; height:78px; image-rendering:pixelated; image-rendering:crisp-edges; display:block; margin:0 auto; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   :root {
     --primary: #1a365d;
     --primary-light: #2b6cb0;
@@ -215,7 +218,7 @@
   .cert-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12px; }
   .cert-table th, .cert-table td { border: 1px solid #4a5568; padding: 5px 8px; }
   .cert-table th { background: #edf2f7; text-align: left; }
-  .cert-signatures { display: flex; justify-content: space-between; margin-top: 45px; }
+  .cert-signatures { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 45px; }
   .sig-block { text-align: center; width: 200px; }
   .sig-block .line { border-top: 1px solid #000; margin-bottom: 4px; }
 
@@ -613,7 +616,7 @@
       .expc-doc table.et { width:100%; border-collapse:collapse; margin:10px 0 12px; font-size:13px; line-height:1.45; }
       .expc-doc table.et td { border:1px solid #4a5568; padding:4px 9px; vertical-align:top; }
       .expc-doc table.et td:first-child { width:34%; background:#edf2f7; font-weight:bold; }
-      .expc-doc .esig { display:flex; justify-content:flex-end; padding:0 34px 14px; margin-top:auto; }
+      .expc-doc .esig { display:flex; justify-content:space-between; align-items:flex-end; padding:0 34px 14px; margin-top:auto; }
       .expc-doc .esig .sb { text-align:center; width:240px; font-size:12.5px; line-height:1.4; }
       .expc-doc .esig .sb .ln { border-top:1px solid #000; margin:46px 0 4px; }
       .expc-doc .efoot { padding:0 34px 10px; font-size:10.5px; color:#444; text-align:center; }
@@ -1876,6 +1879,8 @@ function renderPayCertOptions() {
 function togglePayCertMode() { renderPayCertificate(); }
 function renderSinglePayCert() { renderPayCertificate(); }
 
+const QR_IMG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAIAAAABc2X6AAAE8ElEQVR4AeyYi25cNxBD3fz/P7snPhtillcrPwo08MoBy3I4HCWaK7SBf7188tfrn18198e+/duuhfpdXobLtAy/e+Y18OkLX4/4Xs7twtnZRtTFKvnP/S+7jqivXF0PMGYLniYtnCvw30WmbhdO/fTi7sKu88qbLSTsjitpt8yUNWLpiBo2rBnWLE63RMXuLly9pyx/Lvzhz+rL4dWJ5Zwtk+Ek40xhN44nhO3+F/75wp/cXj5FzcVHpOWHSrkRJuFN5mutny/8tb19n6m7L8wTWuIL15nn1DiPXOgnOUs1PJOUhhFX2LpyJe8uXL2nLG8XdpF7Xt4/G3W2yuVITMMOwrNMpgQxsDTxN8jI7cKpn178cq8f5/1GsmMPrLDdmFXqO2gLXpYmYbuf4dfzvjB7Ogq/eDZgeWd8YVcd1gzXu4qP2LRmNycj8CdyAq0PYo6jM3Xqk3YBbGIJu655GcA0g5jQLE7AA9O1LDZcGU24wpb4ICMKW/CpX5iVHILdF+YBCHfh21A/YjNhx8NOpTSW0q5msa1PcY5VZHZ34YSeSdxdOHtd3rBWZVkjmvA8IRl8MFvodBU4E+QnzMSZyWi7KUvcXbh6T1med+HlA/Dl1Bdemo6H9yN1glMZmaUatusgXCXOI5gMJ3beF/bqboKNCsuwZrFdx+EqDWuqw4RFdTWNqcOaH2SPLc7seV94biIbnSY6PoJyIpujBdJCg5RLQWBimfH8as0ptF2EcEQdNvPy8nL2F84anljcfqblDX0MsGW9B3wQU2ESpgUQAg3UxfiifMs6VjO87yaG8LcI44ifJ/22hyxG8ea9uF2dsC3YLuIKW+EK5ChFdTOlsGsSttzzHCT584VZwlPj9lNLngfw64dzcVpBzL3wkEwpliMmYbubpIHJM6yGOWpi5tGnPmlXwnomNGEWAxAAMYEj5mC0SQOwZdhYSgUxYCtsK0xA6EytAz+aPfULs5JDcPublg8gd/aRaMKzfJTRN1nMCaIylrZgpxDAFqyJELSA+hETAOmigefApz5prj6R9UxhYDobzVLBJvCpFkcJ/wxqeJbqcM7XSXneF3YBbAtkDWiQUoED1GHHwwSEAfW1W74BR6bGMYmYMAPbRQA1bBJHWOK/vr7C531hF3AO3/63VBf2MYTtWqphnscEziMktjwhU8YsTV7ZrknYUk7Y8hGf/aTZ2RJuy5YadqOIJezKFdAMeyxsDAHUMHoCB2QWDQwghGVxRs7+wm7oufn2A4B88Slyc5+HrTKrNAPrO6iGq8SZYCqIr5OyhF25Wint+lvD5z1pLv0IWZLCmBp2c2GcR0hGkVgdaFls2EHYsjKWtsKERXXP+8JZySFi9x8tn0Rx7cUHAxtDiIotS0c2LQJ2PRO2DBMAKRU4gLBAA1vwqU/aZeyZ9UwYns7UdlktiK+ZUkHgCluwIwngTNidDnpp4otTv7C3zyJL2C02E3O5141pC16egC/sqmFLf+tiW7A+YuLN/E1nf+G5kmfVX//CPDDw+5WMf2pNdpYmLX0OEThAbQvGAQhhN6y5ZKaE3Yx8/cIe9O34b17YLxDe7K4yVdZgPuYUyfzNC+cP8X+Ksy8838DUmy+QmJn9YzNTI1XmBEWNaGZkKcw4eOVTv7Bb2XNtq8LLbn2B/YjhOkczg3ar1NxzRk79wvv1PFP3XwAAAP//MvsCqQAAAAZJREFUAwD/7JW5dhQxLAAAAABJRU5ErkJggg==";
+function qrBox(){ return '<div class="qr-box"><img src="'+QR_IMG+'" alt="QR"></div>'; }
 function generatePayCertHTML(emp, month) {
   const wordsGross = numberToWordsINR(emp.calculatedGross);
   const wordsNet = numberToWordsINR(emp.calculatedNet);
@@ -1905,6 +1910,7 @@ function generatePayCertHTML(emp, month) {
       </div>
       <div class="cert-signatures">
         <div class="sig-block"><br><br><div class="line"></div><div>Dealing Assistant / Cashier</div></div>
+        ${qrBox()}
         <div class="sig-block"><br><br><div class="line"></div><div><strong>Headmaster / HOI</strong><br>Taldangra Fulmati High School (H.S.)<br>Bankura</div></div>
       </div>
     </div>
@@ -1985,9 +1991,10 @@ function renderLPC() {
       </div>
       <div class="lpc-row"><strong>${heShe} made over charge of ${hisHer.toLowerCase()} duties on the afternoon of ${releaseDateFormatted}</strong></div>
       
-      <div style="display: flex; justify-content: space-between; margin-top: 20px; font-size: 11px;">
-        <div style="text-align: center; width: 45%; border-top: 1px dotted #000; padding-top: 3px;">Headmaster/Headmistress/TIC</div>
-        <div style="text-align: center; width: 45%; border-top: 1px dotted #000; padding-top: 3px;">Secretary / Administrator / President</div>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 20px; font-size: 11px;">
+        <div style="text-align: center; width: 40%; border-top: 1px dotted #000; padding-top: 3px;">Headmaster/Headmistress/TIC</div>
+        ${qrBox()}
+        <div style="text-align: center; width: 40%; border-top: 1px dotted #000; padding-top: 3px;">Secretary / Administrator / President</div>
       </div>
 
       <div class="lpc-row" style="margin-top: 12px; font-size: 11px;">
@@ -3749,7 +3756,7 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
       +'<p>During the above period '+he+' '+(o.present?'has discharged':'discharged')+' '+his+' duties sincerely and '+his+' conduct and character '+(o.present?'is':'was')+' found <b>'+esc(o.conduct)+'</b>. Nothing adverse has been noticed against '+him+' during '+his+' service in this school.</p>'
       +'<p>This certificate is issued '+(o.purpose ? 'for the purpose of <b>'+esc(o.purpose)+'</b>' : 'on '+his+' request')+'.</p>'
       +'</div>'
-      +'<div class="esig"><div class="sb"><div class="ln"></div><b>Headmaster / HOI</b><br>Taldangra Fulmati High School (H.S.)<br>Bankura</div></div>'
+      +'<div class="esig">'+qrBox()+'<div class="sb"><div class="ln"></div><b>Headmaster / HOI</b><br>Taldangra Fulmati High School (H.S.)<br>Bankura</div></div>'
       +'<div class="efoot">Not valid without the signature and seal of the Headmaster / HOI.</div>';
   }
   function wrap(rec,o){
