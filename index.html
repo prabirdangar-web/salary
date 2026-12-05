@@ -590,30 +590,48 @@
     <div id="lpc-container"></div>
   </div>
 
-  <!-- ================= EXPERIENCE CERTIFICATE (Regular + Para + VOC) ================= -->
+  <!-- ================= EXPERIENCE CERTIFICATE (Regular + Para + VOC + Other) ================= -->
   <div id="tab-expc" class="tab-content">
     <style>
-      @page expc { size: A4 portrait; margin: 14mm; }
-      .expc-doc { background:#fff; max-width:780px; margin:0 auto 20px; padding:34px 38px; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.1); border:1.5px solid #2d3748; line-height:1.7; font-size:13.5px; font-family:'Times New Roman',Times,serif; color:#111; }
-      .expc-doc .eh { text-align:center; border-bottom:2px double #2d3748; padding-bottom:10px; margin-bottom:14px; }
-      .expc-doc .eh h2 { margin:0 0 4px; font-size:20px; text-transform:uppercase; font-weight:bold; }
-      .expc-doc .eh p { margin:1px 0; font-size:12px; }
-      .expc-doc .ememo { display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; }
-      .expc-doc .etitle { text-align:center; font-weight:bold; text-decoration:underline; font-size:16px; margin:14px 0 12px; letter-spacing:.5px; }
+      @page expc { size: A4 portrait; margin: 12mm; }
+      #expc-container { --elh: 1.65; }
+      .expc-doc { font-family:'Lucida Bright','Lucida Fax','Palatino Linotype','Book Antiqua',Georgia,serif; color:#111; background:#fff; max-width:780px; margin:0 auto 20px; border:3px solid #1a1a1a; padding:3px; box-shadow:0 2px 10px rgba(0,0,0,.15); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .expc-doc .expc-in { border:1px solid #1a1a1a; display:flex; flex-direction:column; min-height:250mm; }
+      .expc-doc .exp-edit { display:flex; flex-direction:column; flex:1; outline:none; }
+      .expc-doc .elh { background:#12285c; color:#fff; padding:14px 22px 11px; border-bottom:5px solid #e8922e; text-align:center; }
+      .expc-doc .elh div { margin:0; line-height:1.35; }
+      .expc-doc .elh .n { font-size:23px; font-weight:bold; color:#f8f1e1; letter-spacing:.6px; margin-bottom:5px; }
+      .expc-doc .elh .a { font-size:11.5px; font-weight:bold; color:#fff; margin:2px 0; }
+      .expc-doc .elh .c { font-size:10.5px; font-weight:bold; color:#e9ecf5; margin:2px 0; }
+      .expc-doc .elh .k { font-size:11px; font-weight:bold; color:#f2a93b; margin:2px 0; letter-spacing:.3px; }
+      .expc-doc .elh .gd { color:#f2a93b; } .expc-doc .elh .u { text-decoration:underline; }
+      .expc-doc .ebody { flex:1; padding:14px 34px 6px; font-size:13.5px; line-height:var(--elh); }
+      .expc-doc .ememo { display:flex; justify-content:space-between; margin-bottom:8px; }
+      .expc-doc .etitle { text-align:center; font-weight:bold; text-decoration:underline; font-size:17px; margin:10px 0 6px; letter-spacing:.6px; }
+      .expc-doc .ewhom { text-align:center; font-weight:bold; font-size:14px; margin:4px 0 12px; letter-spacing:.5px; }
       .expc-doc p { margin:0 0 10px; text-align:justify; }
-      .expc-doc table.et { width:100%; border-collapse:collapse; margin:10px 0 12px; font-size:13px; }
+      .expc-doc table.et { width:100%; border-collapse:collapse; margin:10px 0 12px; font-size:13px; line-height:1.45; }
       .expc-doc table.et td { border:1px solid #4a5568; padding:4px 9px; vertical-align:top; }
-      .expc-doc table.et td:first-child { width:38%; background:#edf2f7; font-weight:bold; }
-      .expc-doc .esig { display:flex; justify-content:space-between; margin-top:56px; }
-      .expc-doc .esig .sb { text-align:center; width:210px; font-size:12.5px; }
-      .expc-doc .esig .sb .ln { border-top:1px solid #000; margin-bottom:4px; }
-      .expc-doc .efoot { margin-top:14px; font-size:11px; color:#444; text-align:center; }
+      .expc-doc table.et td:first-child { width:34%; background:#edf2f7; font-weight:bold; }
+      .expc-doc .esig { display:flex; justify-content:flex-end; padding:0 34px 14px; margin-top:auto; }
+      .expc-doc .esig .sb { text-align:center; width:240px; font-size:12.5px; line-height:1.4; }
+      .expc-doc .esig .sb .ln { border-top:1px solid #000; margin:46px 0 4px; }
+      .expc-doc .efoot { padding:0 34px 10px; font-size:10.5px; color:#444; text-align:center; }
       #tab-expc .exp-hint { font-size:11.5px; color:#718096; margin:0 0 10px; }
       #tab-expc .exp-warn { font-size:12px; color:#9c4221; background:#fffaf0; border:1px solid #fbd38d; border-radius:5px; padding:6px 10px; margin:0 0 10px; }
+      #expc-tb { position:sticky; top:0; z-index:20; background:#fff; border:1px solid #cbd5e0; border-radius:8px; padding:6px 10px; margin:0 0 12px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; box-shadow:0 1px 4px rgba(0,0,0,.1); }
+      #expc-tb button, #expc-tb select { font-size:14px; padding:4px 9px; border:1px solid #888; border-radius:4px; background:#fff; cursor:pointer; }
+      #expc-tb button:hover { background:#eef; }
+      #expc-tb .sp { width:1px; height:24px; background:#ccc; margin:0 4px; }
+      #expc-tb input[type=color] { width:30px; height:28px; padding:0; border:1px solid #888; }
+      #expc-tb label { font-size:11px; color:#555; }
+      #expc-prevrows .pvrow { display:flex; gap:6px; align-items:center; margin:0 0 6px; flex-wrap:wrap; }
+      #expc-prevrows input { padding:5px 7px; border:1px solid #cbd5e0; border-radius:4px; font-size:12.5px; }
       @media print {
         #tab-expc { page: expc; }
-        .expc-doc { box-shadow:none !important; border:none !important; padding:0 !important; max-width:100% !important; margin:0 !important; page-break-after:always; break-after:page; }
+        .expc-doc { box-shadow:none !important; max-width:100% !important; margin:0 !important; page-break-after:always; break-after:page; }
         .expc-doc:last-child { page-break-after:auto; break-after:auto; }
+        .expc-doc .expc-in { min-height:262mm; }
       }
     </style>
     <div class="controls-card no-print" style="margin:0 0 12px 0;">
@@ -622,6 +640,7 @@
           <option value="reg">Regular Staff (Teaching &amp; Non-Teaching)</option>
           <option value="para">Para Teachers</option>
           <option value="voc">VOC Teachers</option>
+          <option value="oth">Other / Former Staff</option>
         </select></div>
       <div class="control-group"><label>Select Person</label>
         <select id="expc-person" onchange="expcPersonChange()" style="min-width:260px;"></select></div>
@@ -630,7 +649,7 @@
       <div style="margin-left:auto;"><button class="btn btn-primary" onclick="window.print()">🖨️ Print Certificate(s)</button></div>
     </div>
     <div class="controls-card no-print" style="margin:0 0 12px 0;">
-      <div class="control-group"><label>Experience From</label><input type="date" id="expc-from" onchange="expcRender()"></div>
+      <div class="control-group"><label>Experience From (this school)</label><input type="date" id="expc-from" onchange="expcFromChange()"></div>
       <div class="control-group"><label>Experience To</label><input type="date" id="expc-to" onchange="expcRender()"></div>
       <div class="control-group"><label>&nbsp;</label><label style="font-weight:normal;"><input type="checkbox" id="expc-present" checked onchange="expcRender()"> Still serving (till date)</label></div>
       <div class="control-group"><label>Gender</label>
@@ -640,7 +659,48 @@
         <select id="expc-conduct" onchange="expcRender()"><option>good</option><option>very good</option><option>satisfactory</option></select></div>
       <div class="control-group"><label>Purpose (optional)</label><input type="text" id="expc-purpose" placeholder="e.g. submission to a prospective employer" style="width:240px;" oninput="expcRender()"></div>
     </div>
+    <div class="controls-card no-print" id="expc-prevbox" style="margin:0 0 12px 0; display:block;">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;">
+        <b style="font-size:13px; color:var(--primary);">Previous school / other service (counted in total experience)</b>
+        <button class="btn btn-success" type="button" onclick="expcPrevAdd()">➕ Add previous service</button>
+      </div>
+      <div id="expc-prevrows"></div>
+    </div>
     <div id="expc-hint" class="exp-hint no-print"></div>
+
+    <div id="expc-tb" class="no-print">
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('undo')" title="Undo">↶</button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('redo')" title="Redo">↷</button>
+      <span class="sp"></span>
+      <select id="expc-font" onchange="expcFont(this.value)" title="Font">
+        <option value="Lucida Bright">Lucida Bright</option><option>Times New Roman</option><option>Cambria</option><option>Georgia</option><option>Palatino Linotype</option><option>Calibri</option><option>Arial</option><option>Verdana</option><option>Tahoma</option>
+      </select>
+      <select id="expc-size" onchange="expcSize(this.value)" title="Font size (pt)">
+        <option value="">Size</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option>
+      </select>
+      <span class="sp"></span>
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('bold')" title="Bold"><b>B</b></button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('italic')" title="Italic"><i>I</i></button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('underline')" title="Underline"><u>U</u></button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('strikeThrough')" title="Strikethrough"><s>S</s></button>
+      <label>A</label><input type="color" value="#000000" onchange="expcCmd('foreColor',this.value)" title="Text colour">
+      <label>⬛</label><input type="color" value="#ffff00" onchange="expcCmd('hiliteColor',this.value)" title="Highlight">
+      <span class="sp"></span>
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('justifyLeft')" title="Left">&#8676;</button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('justifyCenter')" title="Centre">&#8801;</button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('justifyRight')" title="Right">&#8677;</button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('justifyFull')" title="Justify">&#9636;</button>
+      <span class="sp"></span>
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('insertUnorderedList')" title="Bullets">• List</button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('insertOrderedList')" title="Numbering">1. List</button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('outdent')" title="Decrease indent">⇤</button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('indent')" title="Increase indent">⇥</button>
+      <span class="sp"></span>
+      <select onchange="expcLH(this.value)" title="Line spacing"><option value="1.65">Spacing 1.65</option><option value="1.2">1.2</option><option value="1.4">1.4</option><option value="1.5">1.5</option><option value="1.8">1.8</option><option value="2">2.0</option></select>
+      <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('removeFormat')" title="Clear formatting of selection">Tx</button>
+      <button type="button" onclick="expcReset()" title="Discard all manual edits and regenerate the text">↺ Reset text</button>
+    </div>
+    <div class="exp-hint no-print">✎ Click anywhere on the certificate (letterhead included) to edit it like a Word document. Edits are kept while you switch persons; changing a field above regenerates that certificate (use ↺ Reset text to drop all edits).</div>
     <div id="expc-container"></div>
   </div>
 
@@ -3362,7 +3422,7 @@ window.addEventListener('appinstalled', () => { document.getElementById('ps-inst
 /* ===== VOC (VOCATIONAL) TEACHERS: stored inside the same cloud field "para" (para.voc) so existing admin rules apply ===== */
 const VOC_DEFAULT=[
 {name:"AVIRAM DEY",level:"VIII+",etype:"CONTRACTUAL INSTRUCTOR",emp_code:"VE2007007949",pan:"AYAPD4932A",dob:"12.08.1969",qual:"HS IN AG",doj:"30.05.2007",bank:"SBI TALDANGRA",acc:"XXXXXXX0651",ifsc:"SBIN0012397",rem:12172},
-{name:"SADHAN MANDAL",level:"X+2",etype:"CONTRACTUAL INSTRUCTOR",emp_code:"VE2007008506",pan:"BLBPM2933H",dob:"02.04.1978",qual:"B SC ITI",doj:"01.10.2021",bank:"SBI TALDANGRA",acc:"XXXXXXX7401",ifsc:"SBIN0012397",rem:12172},
+{name:"SADHAN MANDAL",level:"X+2",etype:"CONTRACTUAL INSTRUCTOR",emp_code:"VE2007008506",pan:"BLBPM2933H",dob:"02.04.1978",qual:"B SC ITI",doj:"27.08.2021",bank:"SBI TALDANGRA",acc:"XXXXXXX7401",ifsc:"SBIN0012397",rem:12172},
 {name:"SADHAN CHAKRABORTY",level:"X+2",etype:"PART TIME TEACHER",emp_code:"VE2008015523",pan:"AYUPC9616J",dob:"06.01.1968",qual:"M COM B ED",doj:"08.08.2019",bank:"BANGIYA GRAMIN VIKASH BANK",acc:"XXXXXXXXX6255",ifsc:"PUNB0RRBBGB",rem:9273,adm:1273},
 {name:"CHANDAN GHOSH",level:"X+2",etype:"PART TIME TEACHER",emp_code:"VE2010007946",pan:"BAIPG1956J",dob:"10.05.1983",qual:"M SC MATH",doj:"21.08.2010",bank:"SBI TALDANGRA",acc:"XXXXXXX5366",ifsc:"SBIN0012397",rem:9273},
 {name:"RAM DULAL CHOUDHURY",level:"X+2",etype:"CONTRACTUAL TEACHER",emp_code:"VE2007007944",pan:"AIRPC4522E",dob:"01.12.1977",qual:"BCA",doj:"30.05.2007",bank:"SBI BANKURA",acc:"XXXXXXX2312",ifsc:"SBIN0000022",rem:15650},
@@ -3578,7 +3638,7 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
 })();
 </script>
 <script>
-/* ===== EXPERIENCE CERTIFICATE: Regular + Para + VOC. Gender / S-o-D-o-W-o notes are kept in the cloud document (para.expc), same sync as the Para / VOC tables ===== */
+/* ===== EXPERIENCE CERTIFICATE: Regular + Para + VOC + Other. Gender / S-o-D-o-W-o / From / previous service are kept in the cloud document (para.expc), same sync as the Para / VOC tables ===== */
 (function(){
   function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function $(id){ return document.getElementById(id); }
@@ -3587,75 +3647,117 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
   function todayISO(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   function fd(s){ return s ? formatDateDDMMYYYY(s) : 'N.A.'; }
   function titleCase(s){ return String(s||'').toLowerCase().replace(/\b[a-z]/g,function(c){ return c.toUpperCase(); }); }
+  function durText(y,m,d){ return y+' year'+(y!==1?'s':'')+', '+m+' month'+(m!==1?'s':'')+', '+d+' day'+(d!==1?'s':'')+'.'; }
+
+  /* Known facts (from the Correction Letter and the WBSCTVESD staff-detail PDFs). Used only where nothing has been saved yet. */
+  var HARM='Harmasra High School (H.S.), Bankura';
+  var SEED={
+    'voc|VE2007008506':{gender:'M', from:'2021-08-27', prev:[{inst:HARM, desig:'Contractual Instructor (Work Shop)', from:'2007-12-15', to:'2021-08-26'}]},
+    'voc|VE2010007871':{gender:'F', prev:[{inst:HARM, desig:'Part Time Teacher', from:'2010-08-07', to:'2018-04-15'}]},
+    'voc|VE2007007949':{gender:'M'}, 'voc|VE2010007946':{gender:'M'}, 'voc|VE2007007944':{gender:'M'}, 'voc|VE2007008340':{gender:'M'}, 'voc|VE2007008337':{gender:'M'},
+    'oth|VE2007007948':{gender:'M'}, 'oth|VE2007007947':{gender:'M'}, 'oth|VE2007007945':{gender:'M'}
+  };
+  var OTHER=[
+    {cat:'oth',kind:'voc',key:'oth|VE2007007948',name:'DHIRENDRA NATH SANTRA',desig:'Contractual Instructor',code:'VE2007007948',qual:'',level:'VIII+',from:'2007-05-30',dates:[]},
+    {cat:'oth',kind:'voc',key:'oth|VE2007007947',name:'SUNIL KUMAR SANTRA',desig:'Contractual Instructor',code:'VE2007007947',qual:'',level:'X+2',from:'2007-05-30',dates:[]},
+    {cat:'oth',kind:'voc',key:'oth|VE2007007945',name:'DIPANKAR PATRA',desig:'Part Time Teacher',code:'VE2007007945',qual:'',level:'X+2',from:'2007-03-24',dates:[]},
+    {cat:'oth',kind:'plain',key:'oth|BLANK',name:'[NAME OF EMPLOYEE]',desig:'[Designation]',code:'',qual:'',level:'',from:'',dates:[],blank:true}
+  ];
 
   function metaAll(){ var p=paraData(); if(!p.expc || typeof p.expc!=='object') p.expc={}; return p.expc; }
-  function getMeta(k){ return metaAll()[k] || {}; }
+  function getMeta(k){ return Object.assign({}, SEED[k]||{}, metaAll()[k]||{}); }
   function setMeta(k,patch){ var m=metaAll(); m[k]=Object.assign({}, m[k]||{}, patch); paraSchedulePush(); }
 
   function listFor(cat){
     if(cat==='reg') return (typeof staffData!=='undefined' ? staffData : []).map(function(e){
-      var sf=iso1(e.doj_service), sc=iso1(e.doj_school);
-      return {cat:'reg', key:'reg|'+(e.emp_code||e.name), name:e.name, desig:e.desig||'', code:e.emp_code||'', qual:e.qualification||'', gender:e.gender||'', approval:e.approval||'', from:sc||sf, svcFrom:sf, dates:[]};
+      var sf=iso1(e.doj_service), sc=iso1(e.doj_school), from=sc||sf, def=[];
+      if(sf && sc && sf<sc) def=[{inst:'', desig:'', from:sf, to:''}];
+      return {cat:'reg', kind:'reg', key:'reg|'+(e.emp_code||e.name), name:e.name, desig:e.desig||'', code:e.emp_code||'', qual:e.qualification||'', gender:e.gender||'', approval:e.approval||'', from:from, defPrev:def, dates:[]};
     });
     if(cat==='para') return paraData().teachers.map(function(t){
       var d=isos(t.doj);
-      return {cat:'para', key:'para|'+(t.emp_code||t.name), name:t.name, desig:'Para Teacher', code:t.emp_code||'', qual:t.qual||'', medium:t.medium||'', gender:'', from:d.length?d[d.length-1]:'', dates:d};
+      return {cat:'para', kind:'para', key:'para|'+(t.emp_code||t.name), name:t.name, desig:'Para Teacher', code:t.emp_code||'', qual:t.qual||'', medium:t.medium||'', gender:'', from:d.length?d[d.length-1]:'', dates:d};
     });
+    if(cat==='oth') return OTHER.map(function(r){ return Object.assign({}, r); });
     return vocData().teachers.map(function(t){
       var d=isos(t.doj);
-      return {cat:'voc', key:'voc|'+(t.emp_code||t.name), name:t.name, desig:titleCase(t.etype||'Vocational Teacher'), code:t.emp_code||'', qual:t.qual||'', level:t.level||'', gender:'', from:d.length?d[d.length-1]:'', dates:d};
+      return {cat:'voc', kind:'voc', key:'voc|'+(t.emp_code||t.name), name:t.name, desig:titleCase(t.etype||'Vocational Teacher'), code:t.emp_code||'', qual:t.qual||'', level:t.level||'', gender:'', from:d.length?d[d.length-1]:'', dates:d};
     });
   }
-  var CUR=[];
+  var CUR=[], PREV=[], EDITS={}, saved=null;
+  function effFrom(rec){ var m=getMeta(rec.key); return m.from || rec.from || ''; }
+  function effPrev(rec){ var m=getMeta(rec.key); return Array.isArray(m.prev) ? m.prev : (rec.defPrev || []); }
 
-  function expcDoc(rec,o){
-    var g=o.gender, sal=g==='F'?'Smt.':g==='M'?'Sri':'Sri/Smt.', he=g==='F'?'she':g==='M'?'he':'he/she', his=g==='F'?'her':g==='M'?'his':'his/her';
-    var toISO=o.present ? o.issue : o.to;
-    var dur=calcServiceDuration(o.from, toISO);
-    var period=o.present ? 'from <b>'+fd(o.from)+'</b> till date' : 'from <b>'+fd(o.from)+'</b> to <b>'+fd(toISO)+'</b>';
-    var verb=o.present ? 'has been working' : 'worked';
-    var asOn = o.present ? ' (as on '+fd(o.issue)+')' : '';
-    var postText, rows=[];
-    if(rec.cat==='reg'){
-      postText='as <b>'+esc(rec.desig||'Staff')+'</b>'+(rec.approval ? ' (permanent, vide District Inspector of Schools Approval Memo No. &amp; Date: <b>'+esc(rec.approval)+'</b>)' : ' (permanent)')+' in <b>Taldangra Fulmati High School [H.S.]</b>';
-    } else if(rec.cat==='para'){
-      postText='as <b>Para Teacher</b>'+(rec.medium ? ' ('+titleCase(rec.medium)+' Medium)' : '')+' in <b>Taldangra Fulmati High School [H.S.]</b>';
-    } else {
-      postText='as <b>'+esc(rec.desig)+'</b> in the Vocational Training Centre (VTC Code: 5006)'+(rec.level ? ' ('+esc(rec.level)+' Level)' : '')+' of <b>Taldangra Fulmati High School [H.S.]</b>';
-    }
-    rows.push(['Name', esc(rec.name)]);
-    if(rec.code) rows.push(['Employee Code / ID', esc(rec.code)]);
-    rows.push(['Designation', esc(rec.desig)]);
-    if(rec.qual) rows.push(['Qualification', esc(rec.qual)]);
-    var hasPrior = rec.cat==='reg' && rec.svcFrom && o.from && rec.svcFrom < o.from;
-    if(hasPrior){
-      var pr=calcServiceDuration(rec.svcFrom, subtractOneDayISO(o.from));
-      var tot=calcServiceDuration(rec.svcFrom, toISO);
-      rows.push(['Service prior to joining this school', fd(rec.svcFrom)+' to '+fd(subtractOneDayISO(o.from))+' &nbsp;[ '+pr.text+' ]']);
-      rows.push(['Service in this school', fd(o.from)+(o.present?' to date':' to '+fd(toISO))+' &nbsp;[ '+dur.text+' ]']);
-      rows.push(['Total length of service'+asOn, '<b>'+tot.text+'</b>']);
-    } else {
-      rows.push(['Period of service in this school', fd(o.from)+(o.present?' to date':' to '+fd(toISO))]);
-      rows.push(['Total experience'+asOn, '<b>'+dur.text+'</b>']);
-    }
-    var tbl='<table class="et">'+rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'; }).join('')+'</table>';
-    return '<div class="expc-doc">'
-      +'<div class="eh"><h2>TALDANGRA FULMATI HIGH SCHOOL [H.S.]</h2>'
-      +'<p>P.O. TALDANGRA, SUB DIV. KHATRA, DIST. BANKURA, WEST BENGAL - 722152</p>'
-      +'<p>Recognised by W.B.B.S.E. &amp; W.B.C.H.S.E. | iosms Code: 2007277 | Index: U1-083 | H.S. CODE: 114071 | VTC CODE: 5006</p></div>'
-      +'<div class="ememo"><span><b>Memo No.:</b> '+esc(o.memo||'TFHS/EXP/____')+'</span><span><b>Date:</b> '+fd(o.issue)+'</span></div>'
-      +'<div class="etitle">EXPERIENCE CERTIFICATE</div>'
-      +'<p><b>TO WHOM IT MAY CONCERN</b></p>'
-      +'<p>This is to certify that <b>'+sal+' '+esc(rec.name)+'</b>'+(o.parent ? ', '+esc(o.parent) : '')+', '+verb+' '+postText+' '+period+'. The particulars of '+his+' service are given below:</p>'
-      + tbl
-      +'<p>During the above period '+he+' '+(o.present?'has discharged':'discharged')+' '+his+' duties sincerely and '+his+' conduct and character '+(o.present?'is':'was')+' found <b>'+esc(o.conduct)+'</b>. Nothing adverse has been noticed against '+(g==='F'?'her':g==='M'?'him':'him/her')+' during '+his+' service in this school.</p>'
-      +'<p>This certificate is issued '+(o.purpose ? 'for the purpose of <b>'+esc(o.purpose)+'</b>' : 'on '+his+' request')+'.</p>'
-      +'<div class="esig"><div class="sb"><br><br><div class="ln"></div><div>Dealing Assistant / Cashier</div></div>'
-      +'<div class="sb"><br><br><div class="ln"></div><div><b>Headmaster / HOI</b><br>Taldangra Fulmati High School (H.S.)<br>Bankura</div></div></div>'
-      +'<div class="efoot">Not valid without the signature and seal of the Headmaster / HOI.</div>'
+  /* total length of service: periods are merged (contiguous / overlapping ones counted once) then summed */
+  function totalDur(ps){
+    ps=ps.filter(function(p){ return p.from && p.to && p.from<=p.to; }).sort(function(a,b){ return a.from<b.from?-1:1; });
+    var mg=[]; ps.forEach(function(p){ var l=mg[mg.length-1]; if(l && p.from<=addDaysISO(l.to,1)){ if(p.to>l.to) l.to=p.to; } else mg.push({from:p.from,to:p.to}); });
+    var y=0,mo=0,d=0; mg.forEach(function(p){ var x=calcServiceDuration(p.from,p.to); y+=x.years; mo+=x.months; d+=x.days; });
+    mo+=Math.floor(d/30); d=d%30; y+=Math.floor(mo/12); mo=mo%12;
+    return {text: mg.length ? durText(y,mo,d) : 'N.A.'};
+  }
+
+  function letterhead(){
+    return '<div class="elh">'
+      +'<div class="n">TALDANGRA FULMATI HIGH SCHOOL (H.S.)</div>'
+      +'<div class="a">P.O., BLOCK &amp; P.S. &ndash; TALDANGRA &nbsp;|&nbsp; SUB DIV : KHATRA &nbsp;|&nbsp; DIST. BANKURA &nbsp;|&nbsp; PIN &ndash; 722152</div>'
+      +'<div class="c"><span class="gd">Ph: 03243-265114 (O)</span> &nbsp;|&nbsp; Mob: 9933035811 / 9434654678 (H.M.) &nbsp;|&nbsp; e-mail: highschooltaldangrafulmati@gmail.com</div>'
+      +'<div class="k">INDEX NO.: <span class="u">U1&ndash;083</span> &nbsp;|&nbsp; H.S. CODE: <span class="u">114071</span> &nbsp;|&nbsp; VTC CODE: <span class="u">5006</span></div>'
+      +'<div class="k">DISE CODE: 19132104401 &nbsp;|&nbsp; IOSMS CODE: 2007277</div>'
       +'</div>';
   }
 
+  function expcDoc(rec,o){
+    var g=o.gender, sal=g==='F'?'Smt.':g==='M'?'Sri':'Sri/Smt.', he=g==='F'?'she':g==='M'?'he':'he/she', his=g==='F'?'her':g==='M'?'his':'his/her', him=g==='F'?'her':g==='M'?'him':'him/her';
+    var toISO=o.present ? o.issue : o.to;
+    var dur=calcServiceDuration(o.from, toISO);
+    var asOn=o.present ? ' (as on '+fd(o.issue)+')' : '';
+    var prev=(o.prev||[]).filter(function(p){ return p && p.from; }).map(function(p){ return {inst:p.inst||'', desig:p.desig||'', from:p.from, to:p.to||subtractOneDayISO(o.from)}; });
+    var period=o.present ? 'from <b>'+fd(o.from)+'</b> till date' : 'from <b>'+fd(o.from)+'</b> to <b>'+fd(toISO)+'</b>';
+    var verb=o.present ? 'has been working' : 'worked';
+    var post;
+    if(rec.kind==='reg') post='as <b>'+esc(rec.desig||'Staff')+'</b>'+(rec.approval ? ' (permanent, vide District Inspector of Schools Approval Memo No. &amp; Date: <b>'+esc(rec.approval)+'</b>)' : ' (permanent)')+' in <b>Taldangra Fulmati High School [H.S.]</b>';
+    else if(rec.kind==='para') post='as <b>Para Teacher</b>'+(rec.medium ? ' ('+titleCase(rec.medium)+' Medium)' : '')+' in <b>Taldangra Fulmati High School [H.S.]</b>';
+    else if(rec.kind==='voc') post='as <b>'+esc(rec.desig)+'</b> in the Vocational Training Centre (VTC Code: 5006)'+(rec.level ? ' ('+esc(rec.level)+' Level)' : '')+' of <b>Taldangra Fulmati High School [H.S.]</b>';
+    else post='as <b>'+esc(rec.desig)+'</b> in <b>Taldangra Fulmati High School [H.S.]</b>';
+
+    var rows=[['Name', esc(rec.name)]];
+    if(rec.code) rows.push(['Employee Code / ID', esc(rec.code)]);
+    rows.push(['Designation', esc(rec.desig)]);
+    if(rec.qual) rows.push(['Qualification', esc(rec.qual)]);
+    prev.forEach(function(p,i){
+      var pd=calcServiceDuration(p.from,p.to);
+      rows.push(['Previous service'+(prev.length>1?' '+(i+1):''), ((p.inst||p.desig)?((p.inst?'<b>'+esc(p.inst)+'</b>':'')+(p.desig?(p.inst?' &ndash; ':'')+esc(p.desig):'')+'<br>'):'')+fd(p.from)+' to '+fd(p.to)+' &nbsp;[ '+pd.text+' ]']);
+    });
+    rows.push([prev.length?'Service in this school':'Period of service in this school', fd(o.from)+(o.present?' to date':' to '+fd(toISO))+(prev.length?' &nbsp;[ '+dur.text+' ]':'')]);
+    var tot = prev.length ? totalDur(prev.concat([{from:o.from,to:toISO}])) : dur;
+    rows.push([(prev.length?'Total length of service':'Total experience')+asOn, '<b>'+tot.text+'</b>']);
+    var tbl='<table class="et">'+rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'; }).join('')+'</table>';
+
+    var prevTxt='';
+    var named=prev.filter(function(p){ return p.inst; });
+    if(named.length){
+      prevTxt=' Prior to joining this school, '+he+' was engaged '+named.map(function(p){ return 'at <b>'+esc(p.inst)+'</b>'+(p.desig?' as <b>'+esc(p.desig)+'</b>':'')+' from <b>'+fd(p.from)+'</b> to <b>'+fd(p.to)+'</b>'; }).join('; and ')+'.';
+    }
+    return letterhead()
+      +'<div class="ebody">'
+      +'<div class="ememo"><span><b>Memo No.:</b> '+esc(o.memo||'TFHS/EXP/____')+'</span><span><b>Date:</b> '+fd(o.issue)+'</span></div>'
+      +'<div class="etitle">EXPERIENCE CERTIFICATE</div>'
+      +'<div class="ewhom">TO WHOM IT MAY CONCERN</div>'
+      +'<p>This is to certify that <b>'+sal+' '+esc(rec.name)+'</b>'+(o.parent ? ', '+esc(o.parent) : '')+', '+verb+' '+post+' '+period+'.'+prevTxt+' The particulars of '+his+' service are given below:</p>'
+      + tbl
+      +'<p>During the above period '+he+' '+(o.present?'has discharged':'discharged')+' '+his+' duties sincerely and '+his+' conduct and character '+(o.present?'is':'was')+' found <b>'+esc(o.conduct)+'</b>. Nothing adverse has been noticed against '+him+' during '+his+' service in this school.</p>'
+      +'<p>This certificate is issued '+(o.purpose ? 'for the purpose of <b>'+esc(o.purpose)+'</b>' : 'on '+his+' request')+'.</p>'
+      +'</div>'
+      +'<div class="esig"><div class="sb"><div class="ln"></div><b>Headmaster / HOI</b><br>Taldangra Fulmati High School (H.S.)<br>Bankura</div></div>'
+      +'<div class="efoot">Not valid without the signature and seal of the Headmaster / HOI.</div>';
+  }
+  function wrap(rec,o){
+    var sig=JSON.stringify([rec.key,o]), e=EDITS[sig];
+    return '<div class="expc-doc" data-sig="'+esc(sig)+'"><div class="expc-in"><div class="exp-edit" contenteditable="true" spellcheck="false">'+(e!=null ? e : expcDoc(rec,o))+'</div></div></div>';
+  }
+
+  /* ---------- controls ---------- */
   window.expcInit = function(){
     try{
       if(!paraData().teachers.length && typeof paraInit==='function') paraInit();
@@ -3663,6 +3765,7 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     }catch(e){}
     if(!$('expc-issue').value) $('expc-issue').value=todayISO();
     if(!$('expc-to').value) $('expc-to').value=todayISO();
+    try{ document.execCommand('defaultParagraphSeparator', false, 'div'); }catch(e){}
     expcCatChange();
   };
   window.expcCatChange = function(){
@@ -3673,21 +3776,46 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     expcPersonChange();
   };
   function selRec(){ var v=$('expc-person').value; return v==='ALL' ? null : CUR[parseInt(v,10)]; }
+  function prevRows(){
+    var b=$('expc-prevrows');
+    if(!PREV.length){ b.innerHTML='<div class="exp-hint" style="margin:0">None. Use “Add previous service” if this person served in another school / office before joining here.</div>'; return; }
+    b.innerHTML=PREV.map(function(p,i){
+      return '<div class="pvrow">'
+        +'<input type="text" data-i="'+i+'" data-f="inst" value="'+esc(p.inst)+'" placeholder="School / institution" style="width:250px">'
+        +'<input type="text" data-i="'+i+'" data-f="desig" value="'+esc(p.desig)+'" placeholder="Designation" style="width:200px">'
+        +'<label style="font-size:11px">From</label><input type="date" data-i="'+i+'" data-f="from" value="'+esc(p.from)+'">'
+        +'<label style="font-size:11px">To</label><input type="date" data-i="'+i+'" data-f="to" value="'+esc(p.to)+'" title="Blank = the day before joining this school">'
+        +'<button type="button" class="btn btn-danger" data-del="'+i+'">✕</button></div>';
+    }).join('');
+  }
+  function prevSave(){ var rec=selRec(); if(rec) setMeta(rec.key,{prev:PREV.map(function(p){ return {inst:p.inst||'',desig:p.desig||'',from:p.from||'',to:p.to||''}; })}); }
+  window.expcPrevAdd = function(){ if(!selRec()) return; PREV.push({inst:'',desig:'',from:'',to:''}); prevSave(); prevRows(); expcRender(); };
+  $('expc-prevrows').addEventListener('input', function(e){ var t=e.target; if(t.dataset && t.dataset.f){ PREV[+t.dataset.i][t.dataset.f]=t.value; prevSave(); expcRender(); } });
+  $('expc-prevrows').addEventListener('click', function(e){ var t=e.target; if(t.dataset && t.dataset.del!=null && t.dataset.del!==''){ PREV.splice(+t.dataset.del,1); prevSave(); prevRows(); expcRender(); } });
+
   window.expcPersonChange = function(){
     var rec=selRec(), batch=!rec;
     ['expc-from','expc-gender','expc-parent'].forEach(function(id){ $(id).disabled=batch; });
+    $('expc-prevbox').style.display = batch ? 'none' : 'block';
     var hint=$('expc-hint'); hint.className='exp-hint no-print'; hint.innerHTML='';
     if(rec){
       var m=getMeta(rec.key);
-      $('expc-from').value = rec.from || '';
+      $('expc-from').value = effFrom(rec);
       $('expc-gender').value = m.gender || rec.gender || '';
       $('expc-parent').value = m.parent || '';
-      if(rec.dates && rec.dates.length>1){ hint.className='exp-warn no-print'; hint.innerHTML='⚠ Two joining dates are recorded ('+rec.dates.map(formatDateDDMMYYYY).join(' and ')+'). “Experience From” is set to the latest; change it if the earlier period should also be counted.'; }
-      else if(!rec.from){ hint.className='exp-warn no-print'; hint.innerHTML='⚠ No joining date found for this person — enter “Experience From”.'; }
-      else if(rec.cat!=='reg' && !(m.gender||rec.gender)){ hint.innerHTML='Select the gender once — it is remembered for next time (shows He/She, his/her until then).'; }
+      PREV = effPrev(rec).map(function(p){ return Object.assign({inst:'',desig:'',from:'',to:''}, p); });
+      prevRows();
+      if(rec.dates && rec.dates.length>1 && !m.from){ hint.className='exp-warn no-print'; hint.innerHTML='⚠ Two joining dates are recorded ('+rec.dates.map(formatDateDDMMYYYY).join(' and ')+'). “Experience From” is set to the latest; change it, or add the earlier period under previous service.'; }
+      else if(!effFrom(rec) && !rec.blank){ hint.className='exp-warn no-print'; hint.innerHTML='⚠ No joining date found for this person — enter “Experience From”.'; }
+      else if(rec.cat==='oth'){ hint.innerHTML=rec.blank ? 'Blank certificate: type the name, designation and dates here, then edit the text directly on the certificate.' : 'This person is in the VOC staff-details PDFs but not in the VOC Teachers tab. If they have left, untick “Still serving” and set “Experience To”.'; }
+      else if(rec.cat!=='reg' && !(m.gender||rec.gender)){ hint.innerHTML='Select the gender once — it is remembered (shows he/she, his/her until then).'; }
     } else {
-      hint.innerHTML='Batch mode: each person\'s own joining date, saved gender and S/o·D/o·W/o note are used; the date of issue, “to” date, conduct and purpose are common. Anyone without gender saved prints He/She.';
+      hint.innerHTML='Batch mode: each person\'s own joining date, saved gender, S/o·D/o·W/o note and previous service are used; date of issue, “to” date, conduct and purpose are common.';
     }
+    expcRender();
+  };
+  window.expcFromChange = function(){
+    var rec=selRec(); if(rec){ var v=$('expc-from').value; setMeta(rec.key,{from: v && v!==rec.from ? v : ''}); }
     expcRender();
   };
   window.expcMetaChange = function(){
@@ -3701,11 +3829,41 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     var shared={ issue:$('expc-issue').value||todayISO(), to:$('expc-to').value, present:$('expc-present').checked, conduct:$('expc-conduct').value, purpose:$('expc-purpose').value.trim(), memo:$('expc-memo').value.trim() };
     $('expc-to').disabled = shared.present;
     if(rec){
-      c.innerHTML = expcDoc(rec, Object.assign({}, shared, {from:$('expc-from').value, gender:$('expc-gender').value, parent:$('expc-parent').value.trim()}));
+      c.innerHTML = wrap(rec, Object.assign({}, shared, {from:$('expc-from').value, gender:$('expc-gender').value, parent:$('expc-parent').value.trim(), prev:PREV.map(function(p){ return {inst:p.inst,desig:p.desig,from:p.from,to:p.to}; })}));
     } else {
-      c.innerHTML = CUR.map(function(r){ var m=getMeta(r.key); return expcDoc(r, Object.assign({}, shared, {from:r.from, gender:m.gender||r.gender||'', parent:m.parent||''})); }).join('');
+      c.innerHTML = CUR.map(function(r){ var m=getMeta(r.key); return wrap(r, Object.assign({}, shared, {from:effFrom(r), gender:m.gender||r.gender||'', parent:m.parent||'', prev:effPrev(r)})); }).join('');
     }
   };
+
+  /* ---------- Word-like editing ---------- */
+  $('expc-container').addEventListener('input', function(e){ var d=e.target.closest && e.target.closest('.expc-doc'); if(d){ var ed=d.querySelector('.exp-edit'); if(ed) EDITS[d.dataset.sig]=ed.innerHTML; } });
+  document.addEventListener('selectionchange', function(){
+    var s=window.getSelection(); if(!s.rangeCount) return;
+    var r=s.getRangeAt(0), n=r.commonAncestorContainer, el=n.nodeType===1?n:n.parentElement;
+    if(el && el.closest && el.closest('#expc-container .exp-edit')) saved=r.cloneRange();
+  });
+  function restoreSel(){
+    if(!saved) return;
+    var n=saved.commonAncestorContainer, el=n.nodeType===1?n:n.parentElement;
+    if(!el || !document.body.contains(el)) return;
+    var h=el.closest('.exp-edit'); if(h) h.focus();
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(saved);
+  }
+  window.expcCmd = function(cmd,val){ restoreSel(); try{ document.execCommand('styleWithCSS',false,true); }catch(e){} document.execCommand(cmd,false,val||null); };
+  window.expcFont = function(v){ if(v) window.expcCmd('fontName',v); };
+  window.expcSize = function(pt){
+    if(!pt) return; restoreSel();
+    try{ document.execCommand('styleWithCSS',false,false); }catch(e){}
+    document.execCommand('fontSize',false,'7');
+    document.querySelectorAll('#expc-container font[size="7"]').forEach(function(f){
+      var sp=document.createElement('span'); sp.style.fontSize=pt+'pt'; sp.innerHTML=f.innerHTML; f.parentNode.replaceChild(sp,f);
+    });
+    var d=saved && (saved.commonAncestorContainer.nodeType===1?saved.commonAncestorContainer:saved.commonAncestorContainer.parentElement);
+    var doc=d && d.closest && d.closest('.expc-doc'); if(doc){ EDITS[doc.dataset.sig]=doc.querySelector('.exp-edit').innerHTML; }
+    $('expc-size').selectedIndex=0;
+  };
+  window.expcLH = function(v){ $('expc-container').style.setProperty('--elh', v); };
+  window.expcReset = function(){ if(!confirm('Discard all manual edits and regenerate the certificate text?')) return; EDITS={}; expcRender(); };
 })();
 </script>
 
