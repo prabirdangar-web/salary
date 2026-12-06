@@ -357,6 +357,7 @@
   try {
     firebase.initializeApp(firebaseConfig);
     db = firebase.firestore();
+    try { db.settings({ experimentalAutoDetectLongPolling: true, merge: true }); } catch (e) {}   /* more reliable on slow / filtered networks */
     auth = firebase.auth();
     salaryDocRef = db.collection('tfhs').doc('salaryPortal');
   } catch (e) { console.warn('Firebase SDK unavailable - staff lookup only', e); }
