@@ -1354,7 +1354,7 @@ cloudCache.para = data.para || {};
   setSyncStatus('☁ Synced', '#065f46');
   staffPartial = false;
   refreshAfterCloudUpdate();
-  if (isAdmin && !docSnap.metadata.hasPendingWrites) scheduleSlipPublish();
+  if (AUTO_PUBLISH && isAdmin && !docSnap.metadata.hasPendingWrites) scheduleSlipPublish();
 }
 function salarySnapError(err){
   salaryUnsub = null;
@@ -2863,7 +2863,13 @@ psParaDoc = (doc.para && doc.teacher) ? doc : null;
 
 /* ---- Admin: publish one slim document per employee per identity-pair (what the staff page reads) ---- */
 let slipPubTimer = null, slipPubBusy = false;
-function scheduleSlipPublish() { clearTimeout(slipPubTimer); slipPubTimer = setTimeout(() => publishSlipLookup(false), 3000); }
+/* Staff pay slips are published ONLY when the admin clicks "Publish Staff Pay Slips" (set AUTO_PUBLISH = true to bring back the automatic publish after every sync / save). */
+const AUTO_PUBLISH = false;
+function scheduleSlipPublish() {
+  if (AUTO_PUBLISH) { clearTimeout(slipPubTimer); slipPubTimer = setTimeout(() => publishSlipLookup(false), 3000); return; }
+  const msg = document.getElementById('slipPubMsg');
+  if (msg && cloudSnapOk && isAdmin && Object.keys(cloudCache.months || {}).length) msg.textContent = 'Data saved. Click “Publish Staff Pay Slips” to update the staff pay slips.';
+}
 function slipSig(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return String(h) + ':' + str.length; }
 
 async function publishSlipLookup(force) {
