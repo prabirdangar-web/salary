@@ -1366,6 +1366,7 @@ function refreshAfterCloudUpdate(){
   applyConfig(loadMonthConfig(parseMonthPickerValue(main.value)));
   renderAll();
   if (document.getElementById('tab-fy').classList.contains('active')) { populateFYDropdown(); renderFYReport(); }
+  try{ var te=document.getElementById('tab-expc'); if(te && te.classList.contains('active') && window.expcCloudRefresh) window.expcCloudRefresh(); }catch(e){}
 }
 
 // Monthwise storage helpers
@@ -3934,6 +3935,21 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
   $('expc-prevrows').addEventListener('input', function(e){ var t=e.target; if(t.dataset && t.dataset.f){ PREV[+t.dataset.i][t.dataset.f]=t.value; prevSave(); expcRender(); } });
   $('expc-prevrows').addEventListener('click', function(e){ var t=e.target; if(t.dataset && t.dataset.del!=null && t.dataset.del!==''){ PREV.splice(+t.dataset.del,1); prevSave(); prevRows(); expcRender(); } });
 
+  /* Cloud data (saved previous service, gender, subject overrides...) can arrive after the tab was opened, or change from another device: reload the fields of the selected person without losing the selection. */
+  window.expcCloudRefresh = function(){
+    try{
+      var sel=$('expc-person'); if(!sel || !CUR || !CUR.length) return;
+      var ae=document.activeElement; if(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && ae.closest && ae.closest('#expc-container,#tab-expc')) return;
+      var rec=selRec(), key=rec&&rec.key, cat=$('expc-cat').value, was=sel.value;
+      CUR=listFor(cat);
+      var html='<option value="ALL">★ All in this category (batch print) — '+CUR.length+'</option>';
+      CUR.forEach(function(r,i){ html+='<option value="'+i+'">'+(i+1)+'. '+esc(r.name)+(r.desig?' ('+esc(r.desig)+')':'')+'</option>'; });
+      sel.innerHTML=html;
+      var idx=-1; if(key){ CUR.forEach(function(r,i){ if(r.key===key) idx=i; }); }
+      sel.value = was==='ALL' ? 'ALL' : (idx>=0 ? String(idx) : (CUR.length?'0':'ALL'));
+      expcPersonChange();
+    }catch(e){ console.warn('expcCloudRefresh',e); }
+  };
   window.expcPersonChange = function(){
     var rec=selRec(), batch=!rec;
     ['expc-from','expc-gender','expc-parent'].forEach(function(id){ $(id).disabled=batch; });
