@@ -663,6 +663,10 @@
     </style>
     <div id="expc-layout">
     <aside id="expc-side" class="no-print">
+    <div class="controls-card no-print" id="expc-fetchbar" style="margin:0 0 10px 0;">
+      <button class="btn btn-outline" type="button" onclick="expcPatternReload()" style="width:100%;" title="Re-read subject, section, category, mobile, qualification and previous service from the Staff Pattern page data">🔄 Fetch from Staff Pattern</button>
+      <div id="expc-patmsg" style="flex-basis:100%;font-size:11.5px;color:#718096;">Staff Pattern data not loaded yet.</div>
+    </div>
     <div class="controls-card no-print" style="margin:0 0 12px 0;">
       <div class="control-group"><label>Staff Category</label>
         <select id="expc-cat" onchange="expcCatChange()">
@@ -697,8 +701,6 @@
       <div class="control-group"><label>Approved qualification</label><input type="text" id="expc-qual" placeholder="e.g. B.A., B.Ed" style="width:150px;" oninput="expcRegChange()"></div>
       <div class="control-group"><label>Date of Birth</label><input type="date" id="expc-dob" onchange="expcRegChange()"></div>
       <div class="control-group"><label>Date of Retirement</label><input type="date" id="expc-dor" onchange="expcRegChange()" title="Blank = 60 years from date of birth"></div>
-      <div class="control-group"><label>&nbsp;</label><button class="btn btn-outline" type="button" onclick="expcPatternReload()" title="Re-read subject, section, category, mobile, qualification and previous service from the Staff Pattern page data">🔄 Fetch from Staff Pattern</button></div>
-      <div id="expc-patmsg" style="flex-basis:100%;font-size:11.5px;color:#718096;"></div>
     </div>
     <div class="controls-card no-print" id="expc-prevbox" style="margin:0 0 12px 0; display:block;">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;">
