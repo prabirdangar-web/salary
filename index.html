@@ -3283,11 +3283,7 @@ function psRenderCert(c, m) {
 function renderAll() {
   if (psVerifiedCode && document.getElementById('tab-payslip').classList.contains('active')) psRender();
   if (!isAdmin) return;   // non-admin: never build roll / staff tables
-  renderAroll();
-  renderPayCertOptions();
-  renderLPCOptions();
-  renderStaffTable();
-paraRender();
+  [renderAroll, renderPayCertOptions, renderLPCOptions, renderStaffTable, paraRender].forEach(function(fn){ try { fn(); } catch (e) { console.warn('render skipped:', fn.name, e); } });   // one failing tab must not stop the rest
 }
 
 /* ===== PARA TEACHERS: separate table kept in the same cloud document (field "para") so existing admin rules apply ===== */
