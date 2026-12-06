@@ -601,14 +601,14 @@
       .expc-doc { font-family:'Lucida Bright','Lucida Fax','Palatino Linotype','Book Antiqua',Georgia,serif; color:#111; background:#fff; max-width:780px; margin:0 auto 20px; border:3px solid #1a1a1a; padding:3px; box-shadow:0 2px 10px rgba(0,0,0,.15); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
       .expc-doc .expc-in { border:1px solid #1a1a1a; display:flex; flex-direction:column; min-height:250mm; }
       .expc-doc .exp-edit { display:flex; flex-direction:column; flex:1; outline:none; }
-      /* Letterhead: white / very light background, dark text and rules -> saves ink, prints well in colour and in black & white */
-      .expc-doc .elh { background:#fff; color:#111; padding:12px 22px 9px; border-bottom:3px double #12285c; text-align:center; }
-      .expc-doc .elh div { margin:0; line-height:1.35; }
-      .expc-doc .elh .n { font-size:23px; font-weight:bold; color:#12285c; letter-spacing:.6px; margin-bottom:5px; }
-      .expc-doc .elh .a { font-size:11.5px; font-weight:bold; color:#111; margin:2px 0; }
-      .expc-doc .elh .c { font-size:10.5px; font-weight:bold; color:#222; margin:2px 0; }
-      .expc-doc .elh .k { font-size:11px; font-weight:bold; color:#333; margin:2px 0; letter-spacing:.3px; }
-      .expc-doc .elh .gd { color:#222; } .expc-doc .elh .u { text-decoration:underline; }
+      /* Letterhead: white background, dark text/rules -> prints well in colour and black & white. Font sizes use cqw (% of header width) so the lines always span the A4 width, on screen and in print. */
+      .expc-doc .elh { container-type:inline-size; background:#fff; color:#111; padding:8px 10px 6px; border-bottom:3px double #12285c; text-align:center; font-family:Arial,Helvetica,sans-serif; }
+      .expc-doc .elh div { margin:0; line-height:1.28; white-space:nowrap; overflow:visible; }
+      .expc-doc .elh .n { font-family:Georgia,'Times New Roman',serif; font-size:30px; font-size:4.2cqw; font-weight:bold; color:#12285c; letter-spacing:.01em; margin-bottom:2px; }
+      .expc-doc .elh .a { font-size:14px; font-size:2.1cqw; font-weight:bold; color:#111; margin:1px 0; }
+      .expc-doc .elh .c { font-size:15px; font-size:2.35cqw; font-weight:bold; color:#111; margin:1px 0; }
+      .expc-doc .elh .k { font-size:13px; font-size:2.15cqw; font-weight:bold; color:#333; margin:1px 0; }
+      .expc-doc .elh .gd { color:inherit; } .expc-doc .elh .u { text-decoration:underline; }
       .expc-doc .esyn { border:1.2px solid #555; border-radius:6px; background:#f7f7f7; padding:8px 14px 6px; margin:10px 0 12px; }
       .expc-doc .esyn .st { font-size:12px; font-weight:bold; text-decoration:underline; margin:0 0 5px; letter-spacing:.3px; }
       .expc-doc .esyn table { width:100%; border-collapse:collapse; font-size:12px; line-height:1.4; }
@@ -674,14 +674,13 @@
       <div class="control-group"><label>Subject taught</label><input type="text" id="expc-subject" placeholder="e.g. Geography" style="width:150px;" oninput="expcRegChange()"></div>
       <div class="control-group"><label>Subject group / section</label>
         <select id="expc-section" onchange="expcRegChange()"><option value="">-- select --</option><option>HEADMASTER</option><option>LANGUAGE GROUP</option><option>SCIENCE GROUP</option><option>SOCIAL SCIENCE GROUP</option><option>WORK EDUCATION GROUP</option><option>HIGHER SECONDARY</option><option>NON-TEACHING</option></select></div>
-      <div class="control-group"><label>Category</label>
-        <select id="expc-category" onchange="expcRegChange()"><option value="">-- select --</option><option>GEN</option><option>S.C.</option><option>S.T.</option><option>O.B.C.-A</option><option>O.B.C.-B</option><option>PH</option></select></div>
+      <div class="control-group"><label>Category</label><input type="text" id="expc-category" list="expc-catlist" style="width:90px;" oninput="expcRegChange()"><datalist id="expc-catlist"><option>Gen</option><option>S.C.</option><option>S.T.</option><option>OBC-A</option><option>OBC-B</option><option>PH</option></datalist></div>
       <div class="control-group"><label>Mobile No.</label><input type="tel" id="expc-mob" style="width:120px;" oninput="expcRegChange()"></div>
       <div class="control-group"><label>Approved qualification</label><input type="text" id="expc-qual" placeholder="e.g. B.A., B.Ed" style="width:150px;" oninput="expcRegChange()"></div>
       <div class="control-group"><label>Date of Birth</label><input type="date" id="expc-dob" onchange="expcRegChange()"></div>
       <div class="control-group"><label>Date of Retirement</label><input type="date" id="expc-dor" onchange="expcRegChange()" title="Blank = 60 years from date of birth"></div>
-      <div class="control-group"><label>&nbsp;</label><button class="btn btn-outline" type="button" onclick="document.getElementById('expc-patfile').click()" title="Import subject, section, category, mobile, DOR, qualification and previous service from the Staff Pattern page (Export JSON)">⬆️ Import from Staff Pattern JSON</button>
-        <input type="file" id="expc-patfile" accept=".json,application/json" style="display:none" onchange="expcImportPattern(event)"></div>
+      <div class="control-group"><label>&nbsp;</label><button class="btn btn-outline" type="button" onclick="expcPatternReload()" title="Re-read subject, section, category, mobile, qualification and previous service from the Staff Pattern page data">🔄 Fetch from Staff Pattern</button></div>
+      <div id="expc-patmsg" style="flex-basis:100%;font-size:11.5px;color:#718096;"></div>
     </div>
     <div class="controls-card no-print" id="expc-prevbox" style="margin:0 0 12px 0; display:block;">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;">
@@ -3698,9 +3697,10 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
 
   function listFor(cat){
     if(cat==='reg') return (typeof staffData!=='undefined' ? staffData : []).map(function(e){
-      var sf=iso1(e.doj_service), sc=iso1(e.doj_school), from=sc||sf, def=[];
-      if(sf && sc && sf<sc) def=[{inst:'', desig:'', from:sf, to:''}];
-      return {cat:'reg', kind:'reg', key:'reg|'+(e.emp_code||e.name), name:e.name, desig:e.desig||'', code:e.emp_code||'', qual:e.qualification||'', gender:e.gender||'', approval:e.approval||'', dob:iso1(e.dob), dor:iso1(e.dor), mob:e.mob_no||'', from:from, defPrev:def, dates:[]};
+      var pt=patFor(e), sf=iso1(e.doj_service), sc=iso1(e.doj_school)||(pt?iso1(pt.doa):''), from=sc||sf, def=[];
+      if(pt) def=parsePrev(pt.prevService).map(function(x){ return Object.assign({},x); });
+      else if(sf && sc && sf<sc) def=[{inst:'', desig:'', from:sf, to:''}];
+      return {cat:'reg', kind:'reg', key:'reg|'+(e.emp_code||e.name), name:e.name, desig:e.desig||'', code:e.emp_code||'', qual:(pt&&pt.qual)||e.qualification||'', gender:e.gender||(pt?pt.gender:'')||'', approval:e.approval||(pt?pt.appr:'')||'', dob:iso1(e.dob)||(pt?iso1(pt.dob):''), dor:iso1(e.dor), mob:e.mob_no||(pt?pt.mobile:'')||'', subject:pt?cleanSubj(pt.subj):'', section:pt?(SEC_MAP[pt.sec]||''):'', category:pt?(pt.cat||''):'', from:from, defPrev:def, dates:[]};
     });
     if(cat==='para') return paraData().teachers.map(function(t){
       var d=isos(t.doj);
@@ -3713,6 +3713,51 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     });
   }
   var CUR=[], PREV=[], EDITS={}, saved=null;
+
+  /* ---------- Staff Pattern data (same Firebase project: tfhs/staffPattern) ---------- */
+  var PAT={byCode:{},byName:{},n:0}, PAT_KEY='TFHS_STAFF_PATTERN_CACHE';
+  var SEC_MAP={HM:'HEADMASTER',LANGUAGE:'LANGUAGE GROUP',SCIENCE:'SCIENCE GROUP',SOCIAL:'SOCIAL SCIENCE GROUP',WORKEDU:'WORK EDUCATION GROUP',HS:'HIGHER SECONDARY',LIBRARIAN:'NON-TEACHING',CLERK:'NON-TEACHING',GRD:'NON-TEACHING'};
+  function nameKey(n){ return String(n||'').replace(/\(.*$/,'').replace(/[^A-Za-z]/g,'').toUpperCase(); }
+  function patSet(arr){
+    var c={},nm={},n=0;
+    (arr||[]).forEach(function(r){ if(!r||r.status==='Vacant'||!r.name||/^VACANT/i.test(r.name)) return; n++; if(r.empCode) c[String(r.empCode).trim().toUpperCase()]=r; nm[nameKey(r.name)]=r; });
+    PAT={byCode:c,byName:nm,n:n};
+  }
+  function patFor(e){ return PAT.byCode[String(e.emp_code||'').trim().toUpperCase()] || PAT.byName[nameKey(e.name)] || null; }
+  function dmyParse(txt){
+    var out=[],re=/(\d{1,2})[.\-\/](\d{1,2})[.\-\/](\d{2,4})/g,m;
+    while((m=re.exec(String(txt||'')))){ var y=+m[3]; if(y<100) y+= (y>=50?1900:2000); out.push(y+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2)); }
+    return out;
+  }
+  function parsePrev(str){
+    str=String(str||'').trim(); if(!str || /^(none|nil|n\.?a\.?|-)$/i.test(str)) return [];
+    var res=[]; str.split(/;|\n/).forEach(function(part){
+      part=part.trim(); if(!part) return;
+      var ds=dmyParse(part), inst=part.replace(/\[.*?\]/g,'').replace(/\s+/g,' ').trim();
+      res.push({inst:inst, desig:'', from:ds[0]||'', to:ds[1]||''});
+    });
+    return res;
+  }
+  function cleanSubj(v){ v=String(v||'').trim(); return /^(n\.?a\.?|-)?$/i.test(v) ? '' : v; }
+  function patMsg(t,bad){ var m=$('expc-patmsg'); if(m){ m.textContent=t; m.style.color=bad?'#b91c1c':'#718096'; } }
+  function patLoad(){
+    function done(arr,src){ patSet(arr); try{ localStorage.setItem(PAT_KEY,JSON.stringify(arr)); }catch(e){} patMsg('Staff Pattern data '+src+': '+PAT.n+' filled posts matched by Emp Code / name.'); }
+    function fromCache(why){ try{ var c=JSON.parse(localStorage.getItem(PAT_KEY)||'null'); if(c){ patSet(c); patMsg('Staff Pattern: using the last saved copy ('+PAT.n+' staff) — '+why,true); return true; } }catch(e){} patMsg('Could not read the Staff Pattern data ('+why+'). Enter subject / category / previous school by hand.',true); return false; }
+    var viaRest=function(){
+      return fetch('https://firestore.googleapis.com/v1/projects/tfhs-portal/databases/(default)/documents/tfhs/staffPattern?key='+firebaseConfig.apiKey,{cache:'no-store'})
+        .then(function(r){ if(!r.ok) throw new Error('server '+r.status); return r.json(); })
+        .then(function(j){ var arr=slipDec({mapValue:{fields:j.fields||{}}}).staffData; if(!Array.isArray(arr)) throw new Error('no staff list'); done(arr,'read live'); });
+    };
+    var p;
+    if(typeof db!=='undefined' && db) p=db.collection('tfhs').doc('staffPattern').get().then(function(d){ var arr=d.exists?(d.data()||{}).staffData:null; if(!Array.isArray(arr)) throw new Error('no staff list'); done(arr,'read live'); }).catch(function(){ return viaRest(); });
+    else p=viaRest();
+    return p.catch(function(e){ fromCache(e.message||e); });
+  }
+  function patRefresh(){
+    if($('expc-cat').value!=='reg') return;
+    var v=$('expc-person').value; expcCatChange(); if(v && $('expc-person').querySelector('option[value="'+v+'"]')){ $('expc-person').value=v; expcPersonChange(); }
+  }
+  window.expcPatternReload = function(){ patMsg('Fetching…'); patLoad().then(patRefresh); };
   function effFrom(rec){ var m=getMeta(rec.key); return m.from || rec.from || ''; }
   function effPrev(rec){ var m=getMeta(rec.key); return Array.isArray(m.prev) ? m.prev : (rec.defPrev || []); }
 
@@ -3729,12 +3774,22 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     return '<div class="elh">'
       +'<div class="n">TALDANGRA FULMATI HIGH SCHOOL (H.S.)</div>'
       +'<div class="a">P.O., BLOCK &amp; P.S. &ndash; TALDANGRA &nbsp;|&nbsp; SUB DIV : KHATRA &nbsp;|&nbsp; DIST. BANKURA &nbsp;|&nbsp; PIN &ndash; 722152</div>'
-      +'<div class="c"><span class="gd">Ph: 03243-265114 (O)</span> &nbsp;|&nbsp; Mob: 9933035811 / 9434654678 (H.M.) &nbsp;|&nbsp; e-mail: highschooltaldangrafulmati@gmail.com</div>'
+      +'<div class="c">Ph: 03243-265114 (O) &nbsp;|&nbsp; Mob: 9933035811 / 9434654678 (H.M.)</div>'
+      +'<div class="c">e-mail: highschooltaldangrafulmati@gmail.com</div>'
       +'<div class="k">INDEX NO.: <span class="u">U1&ndash;083</span> &nbsp;|&nbsp; H.S. CODE: <span class="u">114071</span> &nbsp;|&nbsp; VTC CODE: <span class="u">5006</span></div>'
       +'<div class="k">DISE CODE: 19132104401 &nbsp;|&nbsp; IOSMS CODE: 2007277</div>'
       +'</div>';
   }
-
+  /* safety net: if a font substitution makes a header line wider than the page, shrink that line (as % of header width, so print stays proportional) */
+  function fitHeaders(){
+    document.querySelectorAll('#expc-container .elh').forEach(function(h){
+      var cs=getComputedStyle(h), cw=h.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+      if(cw<=0) return;
+      h.querySelectorAll('div').forEach(function(d){
+        var r=d.scrollWidth; if(r>cw+0.5){ var fs=parseFloat(getComputedStyle(d).fontSize); d.style.fontSize=(fs/cw*100*(cw/r)*0.985).toFixed(3)+'cqw'; }
+      });
+    });
+  }
 
   function dorFromDob(dob){
     if(!dob) return '';
@@ -3852,6 +3907,7 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     if(!$('expc-to').value) $('expc-to').value=todayISO();
     try{ document.execCommand('defaultParagraphSeparator', false, 'div'); }catch(e){}
     expcCatChange();
+    patLoad().then(patRefresh);
   };
   window.expcCatChange = function(){
     CUR = listFor($('expc-cat').value);
@@ -3917,44 +3973,6 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     if(vals.dor===dorFromDob(vals.dob)) patch.dor='';
     setMeta(rec.key,patch); expcRender();
   };
-  /* Import from the Staff Pattern page's "Export JSON" (field names are matched loosely: subject, section/group, category, mobile, dor, qualification, previous service, emp code, name) */
-  window.expcImportPattern = function(ev){
-    var f=ev.target.files[0]; ev.target.value=''; if(!f) return;
-    var rd=new FileReader();
-    rd.onload=function(){
-      try{
-        var data=JSON.parse(rd.result), list=[];
-        (function walk(x,d){ if(d>4||!x||typeof x!=='object') return; if(Array.isArray(x)){ x.forEach(function(i){ if(i&&typeof i==='object'&&!Array.isArray(i)&&(i.name||i.staffName||i.empCode||i.emp_code||i.code||i.Name)) list.push(i); else walk(i,d+1); }); } else Object.keys(x).forEach(function(k){ walk(x[k],d+1); }); })(data,0);
-        var nk=function(k){ return String(k).toLowerCase().replace(/[^a-z0-9]/g,''); };
-        var get=function(r,names){ var keys=Object.keys(r); for(var i=0;i<names.length;i++){ for(var j=0;j<keys.length;j++){ if(nk(keys[j])===names[i] && r[keys[j]]!=null && String(r[keys[j]]).trim()!=='') return r[keys[j]]; } } return ''; };
-        var reg=listFor('reg'), byCode={}, byName={};
-        reg.forEach(function(r){ if(r.code) byCode[String(r.code).trim().toUpperCase()]=r; byName[String(r.name).replace(/[^A-Za-z]/g,'').toUpperCase()]=r; });
-        var n=0;
-        list.forEach(function(r){
-          var code=String(get(r,['empcode','emp_code','code','employeecode'])).trim().toUpperCase(), nm=String(get(r,['name','staffname','nameofstaff','nameofthestaff'])).replace(/[^A-Za-z]/g,'').toUpperCase();
-          var rec=(code&&byCode[code])||(nm&&byName[nm]); if(!rec) return;
-          var patch={}, v;
-          if((v=get(r,['subject','subjecttaught','sub']))) patch.subject=String(v).trim();
-          if((v=get(r,['section','group','subjectgroup']))) patch.section=String(v).trim().toUpperCase();
-          if((v=get(r,['category','cat']))) patch.category=String(v).trim();
-          if((v=get(r,['mobile','mobno','mobileno','phone']))) patch.mob=String(v).replace(/\D/g,'').slice(-10);
-          if((v=get(r,['dor','dateofretirement','retirement']))){ var d=iso1(v); if(d) patch.dor=d; }
-          if((v=get(r,['qualifications','qualification','approvedqualifications']))) patch.qual=String(v).trim();
-          var pv=get(r,['previousservice','prevservice','previousschool','prevschool','previous']);
-          if(pv){
-            var pr=[];
-            if(typeof pv==='object'){ (Array.isArray(pv)?pv:[pv]).forEach(function(q){ var fr=iso1(q.from||q.start||q.fromDate||''), to=iso1(q.to||q.end||q.toDate||''); pr.push({inst:q.school||q.inst||q.institution||q.name||'', desig:q.desig||q.designation||'', from:fr, to:to}); }); }
-            else String(pv).split(/;|\n/).forEach(function(part){ var ds=isos(part); var inst=part.replace(/\[.*?\]/g,'').replace(/\(.*?\d{4}.*?\)/g,'').replace(/\s+/g,' ').trim(); if(ds.length||inst) pr.push({inst:inst, desig:'', from:ds[0]||'', to:ds[1]||''}); });
-            if(pr.length) patch.prev=pr;
-          }
-          if(Object.keys(patch).length){ setMeta(rec.key,patch); n++; }
-        });
-        alert(n ? 'Imported details for '+n+' staff member(s) from the Staff Pattern file.' : 'No matching staff found in that file (matched by Emp Code, then by name). Nothing was changed.');
-        expcPersonChange();
-      }catch(e){ alert('Could not read that file: '+e.message); }
-    };
-    rd.readAsText(f);
-  };
   window.expcRender = function(){
     var c=$('expc-container'); if(!c) return;
     if(!CUR.length){ c.innerHTML='<div class="ps-hint">No staff found in this category yet.</div>'; return; }
@@ -3966,6 +3984,7 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     } else {
       c.innerHTML = CUR.map(function(r){ var m=getMeta(r.key); return wrap(r, Object.assign({}, shared, {from:effFrom(r), gender:m.gender||r.gender||'', parent:m.parent||'', extra:(r.cat==='reg' ? regExtra(r,m) : null), prev:effPrev(r)})); }).join('');
     }
+    try{ fitHeaders(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders); }catch(e){}
   };
 
   /* ---------- Word-like editing ---------- */
