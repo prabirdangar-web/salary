@@ -454,13 +454,12 @@
     <button class="btn btn-primary admin-only" onclick="saveMonthData()">💾 Save Month Data</button>
     <button class="btn btn-success admin-only" onclick="document.getElementById('importJSONFile').click()">📁 Import This Month</button>
     <input type="file" id="importJSONFile" style="display:none" accept=".json" onchange="importDataJSON(event)">
-    <button class="btn btn-success" onclick="exportAllMonthsJSON()">⬇️ Export All 12 Months</button>
-    <button class="btn btn-success admin-only" onclick="document.getElementById('importAllJSONFile').click()">⬆️ Import All 12 Months</button>
+    <button class="btn btn-success" onclick="exportAllMonthsJSON()">⬇️ Export All Months</button>
+    <button class="btn btn-success admin-only" onclick="document.getElementById('importAllJSONFile').click()">⬆️ Import All Months</button>
     <input type="file" id="importAllJSONFile" style="display:none" accept=".json" onchange="importAllMonthsJSON(event)">
     <button class="btn btn-success admin-only" onclick="document.getElementById('importSalaryPdfFile').click()" title="Create a missing month (or refresh one) from the i-OSMS Salary Requisition PDF - same employees, figures taken from the bill">📄 Import Salary PDF</button>
     <input type="file" id="importSalaryPdfFile" style="display:none" accept=".pdf,application/pdf" multiple onchange="importSalaryPdfs(event)">
     <button class="btn btn-primary" onclick="window.print()">🖨️ Print View</button>
-    <button class="btn btn-outline admin-only" onclick="resetToDefault()">🔄 Reset Default</button>
   </div>
 </div>
 
@@ -638,6 +637,23 @@
       #expc-tb label { font-size:11px; color:#555; }
       #expc-prevrows .pvrow { display:flex; gap:6px; align-items:center; margin:0 0 6px; flex-wrap:wrap; }
       #expc-prevrows input { padding:5px 7px; border:1px solid #cbd5e0; border-radius:4px; font-size:12.5px; }
+
+      /* ---- Experience Certificate layout: controls in a left side bar, only the certificate on the right ---- */
+      #expc-layout { display:grid; grid-template-columns:350px minmax(0,1fr); gap:16px; align-items:start; }
+      #expc-side { position:sticky; top:8px; max-height:calc(100vh - 16px); overflow-y:auto; padding-right:4px; }
+      #expc-side .controls-card { padding:10px 12px; gap:8px; margin:0 0 10px 0 !important; align-items:flex-start; }
+      #expc-side .control-group { flex:1 1 140px; min-width:0; }
+      #expc-side .control-group input:not([type=checkbox]), #expc-side .control-group select { width:100% !important; box-sizing:border-box; }
+      #expc-side .control-group:first-child, #expc-side #expc-person { flex-basis:100%; }
+      #expc-side .controls-card > .control-group:has(#expc-person) { flex-basis:100%; }
+      #expc-side .controls-card > div[style*="margin-left:auto"] { margin-left:0 !important; flex-basis:100%; }
+      #expc-side .controls-card > div[style*="margin-left:auto"] .btn { width:100%; }
+      #expc-side #expc-prevrows .pvrow { flex-direction:column; align-items:stretch; border:1px solid #e2e8f0; border-radius:6px; padding:6px; background:#f8fafc; }
+      #expc-side #expc-prevrows input { width:100% !important; box-sizing:border-box; }
+      #expc-main { min-width:0; }
+      #expc-main .expc-doc { max-width:780px; }
+      @media (max-width:1000px) { #expc-layout { grid-template-columns:1fr; } #expc-side { position:static; max-height:none; } }
+      @media print { #expc-layout { display:block !important; } #expc-side { display:none !important; } }
       @media print {
         #tab-expc { page: expc; }
         .expc-doc { box-shadow:none !important; max-width:100% !important; margin:0 !important; page-break-after:always; break-after:page; }
@@ -645,6 +661,8 @@
         .expc-doc .expc-in { min-height:262mm; }
       }
     </style>
+    <div id="expc-layout">
+    <aside id="expc-side" class="no-print">
     <div class="controls-card no-print" style="margin:0 0 12px 0;">
       <div class="control-group"><label>Staff Category</label>
         <select id="expc-cat" onchange="expcCatChange()">
@@ -690,6 +708,8 @@
       <div id="expc-prevrows"></div>
     </div>
     <div id="expc-hint" class="exp-hint no-print"></div>
+    </aside>
+    <div id="expc-main">
 
     <div id="expc-tb" class="no-print">
       <button type="button" onmousedown="event.preventDefault()" onclick="expcCmd('undo')" title="Undo">↶</button>
@@ -725,6 +745,8 @@
     </div>
     <div class="exp-hint no-print">✎ Click anywhere on the certificate (letterhead included) to edit it like a Word document. Edits are kept while you switch persons; changing a field above regenerates that certificate (use ↺ Reset text to drop all edits).</div>
     <div id="expc-container"></div>
+    </div>
+    </div>
   </div>
 
   <!-- ================= TAB 5: MONTHWISE AUDIT ================= -->
@@ -2235,6 +2257,7 @@ function syncProfileToAllMonths(source) {
 }
 
 function resetToDefault() {
+  return;   /* disabled: the Reset Default button was removed to prevent accidental deletion of a month's data */
   if (!isAdmin) { alert('Please log in as admin to reset.'); return; }
   const monthStr = parseMonthPickerValue(document.getElementById('cfgMonthPicker').value);
   if (confirm(`Reset staff records for ${formatMonthPickerToDisplay(document.getElementById('cfgMonthPicker').value)} to default?`)) {
