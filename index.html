@@ -3788,6 +3788,7 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     if($('expc-cat').value!=='reg') return;
     var v=$('expc-person').value; expcCatChange(); if(v && $('expc-person').querySelector('option[value="'+v+'"]')){ $('expc-person').value=v; expcPersonChange(); }
   }
+  var PAT_LOADED=false;
   window.expcPatternReload = function(){ patMsg('Fetching…'); patLoad().then(patRefresh); };
   function effFrom(rec){ var m=getMeta(rec.key); return m.from || rec.from || ''; }
   function effPrev(rec){ var m=getMeta(rec.key); return Array.isArray(m.prev) ? m.prev : (rec.defPrev || []); }
@@ -3938,6 +3939,8 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     if(!$('expc-to').value) $('expc-to').value=todayISO();
     try{ document.execCommand('defaultParagraphSeparator', false, 'div'); }catch(e){}
     expcCatChange();
+    if (PAT_LOADED) { if(PAT.n) patMsg('Staff Pattern data ready: '+PAT.n+' filled posts matched by Emp Code / name. (Use Fetch to reload)'); return; }   /* load the Staff Pattern once per visit, not on every tab click */
+    PAT_LOADED = true;
     patLoad().then(patRefresh);
   };
   window.expcCatChange = function(){
