@@ -1265,6 +1265,7 @@ const DEFAULT_MARCH_STAFF = []; /* staff data removed from public page source - 
 // Cloud sync (Firebase) — bundles every per-month key into ONE Firestore document
 let cloudCache = { months: {}, configs: {}, taxDecl: {} };
 let isAdmin = false;
+let cloudSnapOk = false;   // true only after the real cloud document has been received in this session
 const ADMIN_EMAIL = 'prabir.dangar@gmail.com';
 
 /* Corrected PANs (by Employee Code). Applied to ALL saved months on every load, so old saved
@@ -1312,6 +1313,7 @@ function onSalaryAuth(user){
   else {
     stopSalarySync();
     cloudCache = { months: {}, configs: {}, taxDecl: {} };   // staff / signed-out: no full salary data in memory
+    cloudSnapOk = false;
     setSyncStatus('My Pay Slip (staff view)', '#0f172a');
   }
 }
@@ -1340,8 +1342,15 @@ cloudCache.para = data.para || {};
   } else {
     cloudCache = { months: {}, configs: {}, taxDecl: {} };
   }
+  cloudSnapOk = true;
   applyPanCorrections(true);
-  try{ localStorage.setItem(SALARY_CLOUD_CACHE_KEY, JSON.stringify(cloudCache)); }catch(e){}
+  try{
+    if (Object.keys(cloudCache.months || {}).length) {
+      const j = JSON.stringify(cloudCache);
+      localStorage.setItem(SALARY_CLOUD_CACHE_KEY, j);
+      localStorage.setItem('TFHS_SALARY_LAST_GOOD', j);   // never overwritten by an empty cloud
+    }
+  }catch(e){}
   setSyncStatus('☁ Synced', '#065f46');
   staffPartial = false;
   refreshAfterCloudUpdate();
@@ -1365,6 +1374,10 @@ function stopSalarySync(){ if (salaryUnsub) { salaryUnsub(); salaryUnsub = null;
 
 function pushCloudCache(){
   if (staffPartial || !isAdmin) { console.warn('Cloud push blocked (not admin / partial data)'); return; }
+  /* SAFETY: never write to the cloud before the cloud data has been loaded, and never write a document that has no salary months.
+     (Opening Para / VOC / Experience tabs before the data arrived used to push an empty copy over all saved months.) */
+  if (!cloudSnapOk) { console.warn('Cloud push blocked: cloud data not loaded yet'); setSyncStatus('⚠ Not saved - wait for cloud data to load', '#b91c1c'); return; }
+  if (!Object.keys(cloudCache.months || {}).length) { console.warn('Cloud push blocked: no salary months in memory'); setSyncStatus('⚠ Not saved - no salary data loaded', '#b91c1c'); return; }
   setSyncStatus('☁ Saving…', '#1e3a8a');
   salaryDocRef.set({months: cloudCache.months, configs: cloudCache.configs, taxDecl: cloudCache.taxDecl || {}, para: cloudCache.para || {}, updatedAt: new Date().toISOString()})
     .then(()=> { setSyncStatus('☁ Synced', '#065f46'); scheduleSlipPublish(); })
@@ -3326,7 +3339,7 @@ const PARA_DEFAULT=[
 const PARA_MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 let paraPushTimer=null;
 function paraData(){ if(!cloudCache.para||typeof cloudCache.para!=='object') cloudCache.para={}; const p=cloudCache.para; if(!Array.isArray(p.teachers)) p.teachers=[]; if(!p.months||typeof p.months!=='object') p.months={}; if(!p.cfg) p.cfg={pct:12,cap:1800}; return p; }
-function paraSchedulePush(){ clearTimeout(paraPushTimer); setSyncStatus('☁ Saving…','#1e3a8a'); paraPushTimer=setTimeout(()=>{ try{ localStorage.setItem(SALARY_CLOUD_CACHE_KEY, JSON.stringify(cloudCache)); }catch(e){} pushCloudCache(); },800); }
+function paraSchedulePush(){ clearTimeout(paraPushTimer); setSyncStatus('☁ Saving…','#1e3a8a'); paraPushTimer=setTimeout(()=>{ try{ if(Object.keys(cloudCache.months||{}).length) localStorage.setItem(SALARY_CLOUD_CACHE_KEY, JSON.stringify(cloudCache)); }catch(e){} pushCloudCache(); },800); }
 function paraEsc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 function paraInr(n){ return Number(n).toLocaleString('en-IN'); }
 function paraCycle(ym){ const a=ym.split('-').map(Number), y=a[0], m=a[1]-1; const start=new Date(y,m-1,11), end=new Date(y,m,10); const d2=n=>String(n).padStart(2,'0'); const f=d=>d2(d.getDate())+'.'+d2(d.getMonth()+1)+'.'+d.getFullYear(); return {start,end,days:Math.round((end-start)/864e5)+1,label:PARA_MONTHS[m]+'-'+y,period:f(start)+' to '+f(end)}; }
