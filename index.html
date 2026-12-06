@@ -3696,8 +3696,18 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
   function getMeta(k){ return Object.assign({}, SEED[k]||{}, metaAll()[k]||{}); }
   function setMeta(k,patch){ var m=metaAll(); m[k]=Object.assign({}, m[k]||{}, patch); paraSchedulePush(); }
 
+  /* Regular staff = current month's staffData; if that is still empty (cloud not loaded yet / month has no data) fall back to the latest saved month */
+  function regSource(){
+    try{
+      if(typeof staffData!=='undefined' && staffData && staffData.length) return staffData;
+      var ms=(typeof cloudCache!=='undefined' && cloudCache.months) ? cloudCache.months : {}, best=null;
+      Object.keys(ms).forEach(function(k){ if(Array.isArray(ms[k]) && ms[k].length){ if(!best || (typeof parseMonthPickerValue==='function' ? 0:0) || true) best=k; } });
+      if(typeof getSavedMonthsDesc==='function'){ var d=getSavedMonthsDesc(); for(var i=0;i<d.length;i++){ if(Array.isArray(ms[d[i]]) && ms[d[i]].length){ best=d[i]; break; } } }
+      return best ? ms[best] : [];
+    }catch(e){ return []; }
+  }
   function listFor(cat){
-    if(cat==='reg') return (typeof staffData!=='undefined' ? staffData : []).map(function(e){
+    if(cat==='reg') return regSource().map(function(e){
       var pt=patFor(e), sf=iso1(e.doj_service), sc=iso1(e.doj_school)||(pt?iso1(pt.doa):''), from=sc||sf, def=[];
       if(pt) def=parsePrev(pt.prevService).map(function(x){ return Object.assign({},x); });
       else if(sf && sc && sf<sc) def=[{inst:'', desig:'', from:sf, to:''}];
@@ -3938,8 +3948,9 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
   /* Cloud data (saved previous service, gender, subject overrides...) can arrive after the tab was opened, or change from another device: reload the fields of the selected person without losing the selection. */
   window.expcCloudRefresh = function(){
     try{
-      var sel=$('expc-person'); if(!sel || !CUR || !CUR.length) return;
-      var ae=document.activeElement; if(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && ae.closest && ae.closest('#expc-container,#tab-expc')) return;
+      var sel=$('expc-person'); if(!sel) return;
+      var wasEmpty=!CUR || !CUR.length;
+      var ae=document.activeElement; if(!wasEmpty && ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && ae.closest && ae.closest('#expc-container,#tab-expc')) return;
       var rec=selRec(), key=rec&&rec.key, cat=$('expc-cat').value, was=sel.value;
       CUR=listFor(cat);
       var html='<option value="ALL">★ All in this category (batch print) — '+CUR.length+'</option>';
