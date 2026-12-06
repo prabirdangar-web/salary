@@ -601,13 +601,21 @@
       .expc-doc { font-family:'Lucida Bright','Lucida Fax','Palatino Linotype','Book Antiqua',Georgia,serif; color:#111; background:#fff; max-width:780px; margin:0 auto 20px; border:3px solid #1a1a1a; padding:3px; box-shadow:0 2px 10px rgba(0,0,0,.15); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
       .expc-doc .expc-in { border:1px solid #1a1a1a; display:flex; flex-direction:column; min-height:250mm; }
       .expc-doc .exp-edit { display:flex; flex-direction:column; flex:1; outline:none; }
-      .expc-doc .elh { background:#12285c; color:#fff; padding:14px 22px 11px; border-bottom:5px solid #e8922e; text-align:center; }
+      /* Letterhead: white / very light background, dark text and rules -> saves ink, prints well in colour and in black & white */
+      .expc-doc .elh { background:#fff; color:#111; padding:12px 22px 9px; border-bottom:3px double #12285c; text-align:center; }
       .expc-doc .elh div { margin:0; line-height:1.35; }
-      .expc-doc .elh .n { font-size:23px; font-weight:bold; color:#f8f1e1; letter-spacing:.6px; margin-bottom:5px; }
-      .expc-doc .elh .a { font-size:11.5px; font-weight:bold; color:#fff; margin:2px 0; }
-      .expc-doc .elh .c { font-size:10.5px; font-weight:bold; color:#e9ecf5; margin:2px 0; }
-      .expc-doc .elh .k { font-size:11px; font-weight:bold; color:#f2a93b; margin:2px 0; letter-spacing:.3px; }
-      .expc-doc .elh .gd { color:#f2a93b; } .expc-doc .elh .u { text-decoration:underline; }
+      .expc-doc .elh .n { font-size:23px; font-weight:bold; color:#12285c; letter-spacing:.6px; margin-bottom:5px; }
+      .expc-doc .elh .a { font-size:11.5px; font-weight:bold; color:#111; margin:2px 0; }
+      .expc-doc .elh .c { font-size:10.5px; font-weight:bold; color:#222; margin:2px 0; }
+      .expc-doc .elh .k { font-size:11px; font-weight:bold; color:#333; margin:2px 0; letter-spacing:.3px; }
+      .expc-doc .elh .gd { color:#222; } .expc-doc .elh .u { text-decoration:underline; }
+      .expc-doc .esyn { border:1.2px solid #555; border-radius:6px; background:#f7f7f7; padding:8px 14px 6px; margin:10px 0 12px; }
+      .expc-doc .esyn .st { font-size:12px; font-weight:bold; text-decoration:underline; margin:0 0 5px; letter-spacing:.3px; }
+      .expc-doc .esyn table { width:100%; border-collapse:collapse; font-size:12px; line-height:1.4; }
+      .expc-doc .esyn td { border:none; border-bottom:1px dotted #999; padding:3px 6px; vertical-align:top; }
+      .expc-doc .esyn tr:last-child td { border-bottom:none; }
+      .expc-doc .esyn td:first-child { width:34%; font-weight:bold; background:none; }
+      #expc-regbox input, #expc-regbox select { padding:5px 7px; border:1px solid #cbd5e0; border-radius:4px; font-size:12.5px; }
       .expc-doc .ebody { flex:1; padding:14px 34px 6px; font-size:13.5px; line-height:var(--elh); }
       .expc-doc .ememo { display:flex; justify-content:space-between; margin-bottom:8px; }
       .expc-doc .etitle { text-align:center; font-weight:bold; text-decoration:underline; font-size:17px; margin:10px 0 6px; letter-spacing:.6px; }
@@ -661,6 +669,19 @@
       <div class="control-group"><label>Conduct &amp; Character</label>
         <select id="expc-conduct" onchange="expcRender()"><option>good</option><option>very good</option><option>satisfactory</option></select></div>
       <div class="control-group"><label>Purpose (optional)</label><input type="text" id="expc-purpose" placeholder="e.g. submission to a prospective employer" style="width:240px;" oninput="expcRender()"></div>
+    </div>
+    <div class="controls-card no-print" id="expc-regbox" style="margin:0 0 12px 0; display:none;">
+      <div class="control-group"><label>Subject taught</label><input type="text" id="expc-subject" placeholder="e.g. Geography" style="width:150px;" oninput="expcRegChange()"></div>
+      <div class="control-group"><label>Subject group / section</label>
+        <select id="expc-section" onchange="expcRegChange()"><option value="">-- select --</option><option>HEADMASTER</option><option>LANGUAGE GROUP</option><option>SCIENCE GROUP</option><option>SOCIAL SCIENCE GROUP</option><option>WORK EDUCATION GROUP</option><option>HIGHER SECONDARY</option><option>NON-TEACHING</option></select></div>
+      <div class="control-group"><label>Category</label>
+        <select id="expc-category" onchange="expcRegChange()"><option value="">-- select --</option><option>GEN</option><option>S.C.</option><option>S.T.</option><option>O.B.C.-A</option><option>O.B.C.-B</option><option>PH</option></select></div>
+      <div class="control-group"><label>Mobile No.</label><input type="tel" id="expc-mob" style="width:120px;" oninput="expcRegChange()"></div>
+      <div class="control-group"><label>Approved qualification</label><input type="text" id="expc-qual" placeholder="e.g. B.A., B.Ed" style="width:150px;" oninput="expcRegChange()"></div>
+      <div class="control-group"><label>Date of Birth</label><input type="date" id="expc-dob" onchange="expcRegChange()"></div>
+      <div class="control-group"><label>Date of Retirement</label><input type="date" id="expc-dor" onchange="expcRegChange()" title="Blank = 60 years from date of birth"></div>
+      <div class="control-group"><label>&nbsp;</label><button class="btn btn-outline" type="button" onclick="document.getElementById('expc-patfile').click()" title="Import subject, section, category, mobile, DOR, qualification and previous service from the Staff Pattern page (Export JSON)">⬆️ Import from Staff Pattern JSON</button>
+        <input type="file" id="expc-patfile" accept=".json,application/json" style="display:none" onchange="expcImportPattern(event)"></div>
     </div>
     <div class="controls-card no-print" id="expc-prevbox" style="margin:0 0 12px 0; display:block;">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;">
@@ -3679,7 +3700,7 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     if(cat==='reg') return (typeof staffData!=='undefined' ? staffData : []).map(function(e){
       var sf=iso1(e.doj_service), sc=iso1(e.doj_school), from=sc||sf, def=[];
       if(sf && sc && sf<sc) def=[{inst:'', desig:'', from:sf, to:''}];
-      return {cat:'reg', kind:'reg', key:'reg|'+(e.emp_code||e.name), name:e.name, desig:e.desig||'', code:e.emp_code||'', qual:e.qualification||'', gender:e.gender||'', approval:e.approval||'', from:from, defPrev:def, dates:[]};
+      return {cat:'reg', kind:'reg', key:'reg|'+(e.emp_code||e.name), name:e.name, desig:e.desig||'', code:e.emp_code||'', qual:e.qualification||'', gender:e.gender||'', approval:e.approval||'', dob:iso1(e.dob), dor:iso1(e.dor), mob:e.mob_no||'', from:from, defPrev:def, dates:[]};
     });
     if(cat==='para') return paraData().teachers.map(function(t){
       var d=isos(t.doj);
@@ -3701,7 +3722,7 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     var mg=[]; ps.forEach(function(p){ var l=mg[mg.length-1]; if(l && p.from<=addDaysISO(l.to,1)){ if(p.to>l.to) l.to=p.to; } else mg.push({from:p.from,to:p.to}); });
     var y=0,mo=0,d=0; mg.forEach(function(p){ var x=calcServiceDuration(p.from,p.to); y+=x.years; mo+=x.months; d+=x.days; });
     mo+=Math.floor(d/30); d=d%30; y+=Math.floor(mo/12); mo=mo%12;
-    return {text: mg.length ? durText(y,mo,d) : 'N.A.'};
+    return {y:y,mo:mo,d:d,ok:mg.length>0,text: mg.length ? durText(y,mo,d) : 'N.A.'};
   }
 
   function letterhead(){
@@ -3714,7 +3735,64 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
       +'</div>';
   }
 
+
+  function dorFromDob(dob){
+    if(!dob) return '';
+    var a=dob.split('-').map(Number), y=a[0]+60, m=a[1];
+    if(a[2]===1){ m-=1; if(m<1){ m=12; y-=1; } }
+    var last=new Date(Date.UTC(y,m,0)).getUTCDate();
+    return y+'-'+('0'+m).slice(-2)+'-'+('0'+last).slice(-2);
+  }
+  function fdur(x){ return x.y+' Year'+(x.y!==1?'s':'')+', '+x.mo+' Month'+(x.mo!==1?'s':'')+', '+x.d+' Day'+(x.d!==1?'s':''); }
+  function fdots(s){ return fd(s).replace(/-/g,'.'); }
+  function regExtra(rec,m){
+    m=m||{};
+    function pick(f){ return (m[f]!==undefined && m[f]!=='') ? m[f] : (rec[f]||''); }
+    var dob=pick('dob'), dor=(m.dor||rec.dor||'')||dorFromDob(dob);
+    return {subject:pick('subject'), section:pick('section'), category:pick('category'), mob:pick('mob'), qual:pick('qual'), dob:dob, dor:dor};
+  }
+  function regDoc(rec,o){
+    o=Object.assign({}, o, o.extra||{});
+    var g=o.gender, sal=g==='F'?'Smt.':g==='M'?'Sri':'Smt./Sri', he=g==='F'?'she':g==='M'?'he':'he/she', his=g==='F'?'her':g==='M'?'his':'his/her', He=he.charAt(0).toUpperCase()+he.slice(1), His=his.charAt(0).toUpperCase()+his.slice(1);
+    var toISO=o.present ? o.issue : o.to, asOn=' (as on '+fd(o.issue)+')';
+    var prev=(o.prev||[]).filter(function(p){ return p && p.from; }).map(function(p){ return {inst:p.inst||'', desig:p.desig||'', from:p.from, to:p.to||subtractOneDayISO(o.from)}; });
+    var cur=calcServiceDuration(o.from,subtractOneDayISO(toISO)), curp={y:cur.years,mo:cur.months,d:cur.days};
+    var tot=prev.length ? totalDur(prev.concat([{from:o.from,to:toISO}])) : null;
+    var subj=o.subject ? ' in the subject <b>'+esc(o.subject)+'</b>'+(o.section ? ' ('+esc(o.section)+')' : '') : '';
+    var qual=o.qual ? ', holding approval qualifications <b>'+esc(o.qual)+'</b>' : '';
+    var appr=rec.approval ? ' under approval reference <b>'+esc(rec.approval)+'</b> issued by the District Inspector of Schools (S.E.), Bankura' : '';
+    var since=o.present ? 'since <b>'+fd(o.from)+'</b>' : 'from <b>'+fd(o.from)+'</b> to <b>'+fd(toISO)+'</b>';
+        var prevLine=prev.map(function(p){ return (p.inst ? '<b>'+esc(p.inst)+'</b>' : 'another institution')+(p.desig ? ' as '+esc(p.desig) : '')+' ['+fdots(p.from)+'-'+fdots(p.to)+']'; }).join('; and ');
+    var para1='<p>This is to certify that <b>'+sal+' '+esc(rec.name)+'</b>'+(o.parent ? ', '+esc(o.parent)+',' : '')+' (Emp Code: <b>'+esc(rec.code||'N.A.')+'</b>)'+qual+', '+(o.present?'has been serving':'served')+' in the post of <b>'+esc(rec.desig||'Staff')+'</b>'+subj+' of <b>Taldangra Fulmati High School (H.S.)</b> '+since+appr+'.</p>';
+    var para2=prev.length ? '<p>Prior to joining this institution, '+he+' previously served at '+prevLine+' as per '+his+' verified service records.</p>' : '';
+    var para3='<p>'+(o.present?'During '+his+' tenure in this institution, '+he+' has discharged '+his+' duties':'During '+his+' tenure in this institution, '+he+' discharged '+his+' duties')+' with utmost sincerity, dedication, and professional competence. '+He+' bears a '+esc(o.conduct)+' moral character and professional standing.'+(o.purpose?' This certificate is issued for the purpose of <b>'+esc(o.purpose)+'</b>.':'')+'</p>';
+    var rows=[
+      ['Employee Name &amp; Code:', esc(rec.name)+' ('+esc(rec.code||'N.A.')+')'],
+      ['Post &amp; Subject Name:', esc(rec.desig||'')+(o.subject ? ' &mdash; '+esc(o.subject) : '')+(o.section ? ' ('+esc(o.section)+')' : '')],
+      ['Mobile No:', esc(o.mob||'N.A.')],
+      ['Date of Birth (DOB):', fd(o.dob)],
+      ['Date of Retirement (DOR):', fd(o.dor)],
+      ['Date of Joining (DOJ) in this School:', fd(o.from)],
+      ['Approval Details:', rec.approval ? esc(rec.approval)+' (issued by DI/S (S.E.), Bankura)' : 'N.A.'],
+      ['Category:', esc(o.category||'N.A.')],
+      ['Previous Service Record:', prev.length ? 'Prior to joining this institution, '+he+' previously served at '+prevLine+' as per '+his+' verified service records.' : 'Nil']
+    ];
+    rows.push(['Total Current School Experience'+asOn+':', '<b>'+fdur(curp)+'</b>']);
+    if(tot && tot.ok) rows.push(['Total incl prev School Experience'+asOn+':', '<b>'+fdur(tot)+'</b>']);
+    var syn='<div class="esyn"><div class="st">OFFICIAL SERVICE SYNOPSIS</div><table>'+rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'; }).join('')+'</table></div>';
+    return letterhead()
+      +'<div class="ebody">'
+      +'<div class="ememo"><span><b>Memo No.:</b> '+esc(o.memo||'TFHS/EXP/____')+'</span><span><b>Date:</b> '+fd(o.issue)+'</span></div>'
+      +'<div class="etitle">EXPERIENCE CERTIFICATE</div>'
+      +'<div class="ewhom">TO WHOM IT MAY CONCERN</div>'
+      +para1+para2+para3+syn
+      +'</div>'
+      +'<div class="esig">'+qrBox()+'<div class="sb"><div class="ln"></div><b>Headmaster / HOI</b><br>Taldangra Fulmati High School (H.S.)<br>Bankura</div></div>'
+      +'<div class="efoot">Not valid without the signature and seal of the Headmaster / HOI.</div>';
+  }
+
   function expcDoc(rec,o){
+    if(rec.kind==='reg') return regDoc(rec,o);
     var g=o.gender, sal=g==='F'?'Smt.':g==='M'?'Sri':'Sri/Smt.', he=g==='F'?'she':g==='M'?'he':'he/she', his=g==='F'?'her':g==='M'?'his':'his/her', him=g==='F'?'her':g==='M'?'him':'him/her';
     var toISO=o.present ? o.issue : o.to;
     var dur=calcServiceDuration(o.from, toISO);
@@ -3804,17 +3882,20 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     var rec=selRec(), batch=!rec;
     ['expc-from','expc-gender','expc-parent'].forEach(function(id){ $(id).disabled=batch; });
     $('expc-prevbox').style.display = batch ? 'none' : 'block';
+    $('expc-regbox').style.display = (!batch && rec.cat==='reg') ? 'flex' : 'none';
     var hint=$('expc-hint'); hint.className='exp-hint no-print'; hint.innerHTML='';
     if(rec){
       var m=getMeta(rec.key);
       $('expc-from').value = effFrom(rec);
       $('expc-gender').value = m.gender || rec.gender || '';
       $('expc-parent').value = m.parent || '';
+      if(rec.cat==='reg'){ var x=regExtra(rec,m); $('expc-subject').value=x.subject; $('expc-section').value=x.section; $('expc-category').value=x.category; $('expc-mob').value=x.mob; $('expc-qual').value=x.qual; $('expc-dob').value=x.dob; $('expc-dor').value=x.dor; }
       PREV = effPrev(rec).map(function(p){ return Object.assign({inst:'',desig:'',from:'',to:''}, p); });
       prevRows();
       if(rec.dates && rec.dates.length>1 && !m.from){ hint.className='exp-warn no-print'; hint.innerHTML='⚠ Two joining dates are recorded ('+rec.dates.map(formatDateDDMMYYYY).join(' and ')+'). “Experience From” is set to the latest; change it, or add the earlier period under previous service.'; }
       else if(!effFrom(rec) && !rec.blank){ hint.className='exp-warn no-print'; hint.innerHTML='⚠ No joining date found for this person — enter “Experience From”.'; }
       else if(rec.cat==='oth'){ hint.innerHTML=rec.blank ? 'Blank certificate: type the name, designation and dates here, then edit the text directly on the certificate.' : 'This person is in the VOC staff-details PDFs but not in the VOC Teachers tab. If they have left, untick “Still serving” and set “Experience To”.'; }
+      else if(rec.cat==='reg' && (!regExtra(rec,m).subject || !effPrev(rec).some(function(p){ return p.inst; }) && effPrev(rec).length)){ hint.className='exp-warn no-print'; hint.innerHTML='ℹ Subject / category and the previous school name are not in the salary records. Enter them once below (they are remembered in the cloud), or use “Import from Staff Pattern JSON”.'; }
       else if(rec.cat!=='reg' && !(m.gender||rec.gender)){ hint.innerHTML='Select the gender once — it is remembered (shows he/she, his/her until then).'; }
     } else {
       hint.innerHTML='Batch mode: each person\'s own joining date, saved gender, S/o·D/o·W/o note and previous service are used; date of issue, “to” date, conduct and purpose are common.';
@@ -3829,6 +3910,51 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     var rec=selRec(); if(rec){ setMeta(rec.key,{gender:$('expc-gender').value, parent:$('expc-parent').value.trim()}); }
     expcRender();
   };
+  window.expcRegChange = function(){
+    var rec=selRec(); if(!rec || rec.cat!=='reg') return;
+    var vals={subject:$('expc-subject').value.trim(), section:$('expc-section').value, category:$('expc-category').value, mob:$('expc-mob').value.trim(), qual:$('expc-qual').value.trim(), dob:$('expc-dob').value, dor:$('expc-dor').value};
+    var patch={}; Object.keys(vals).forEach(function(k){ patch[k]=(vals[k]!==(rec[k]||'')) ? vals[k] : ''; });
+    if(vals.dor===dorFromDob(vals.dob)) patch.dor='';
+    setMeta(rec.key,patch); expcRender();
+  };
+  /* Import from the Staff Pattern page's "Export JSON" (field names are matched loosely: subject, section/group, category, mobile, dor, qualification, previous service, emp code, name) */
+  window.expcImportPattern = function(ev){
+    var f=ev.target.files[0]; ev.target.value=''; if(!f) return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      try{
+        var data=JSON.parse(rd.result), list=[];
+        (function walk(x,d){ if(d>4||!x||typeof x!=='object') return; if(Array.isArray(x)){ x.forEach(function(i){ if(i&&typeof i==='object'&&!Array.isArray(i)&&(i.name||i.staffName||i.empCode||i.emp_code||i.code||i.Name)) list.push(i); else walk(i,d+1); }); } else Object.keys(x).forEach(function(k){ walk(x[k],d+1); }); })(data,0);
+        var nk=function(k){ return String(k).toLowerCase().replace(/[^a-z0-9]/g,''); };
+        var get=function(r,names){ var keys=Object.keys(r); for(var i=0;i<names.length;i++){ for(var j=0;j<keys.length;j++){ if(nk(keys[j])===names[i] && r[keys[j]]!=null && String(r[keys[j]]).trim()!=='') return r[keys[j]]; } } return ''; };
+        var reg=listFor('reg'), byCode={}, byName={};
+        reg.forEach(function(r){ if(r.code) byCode[String(r.code).trim().toUpperCase()]=r; byName[String(r.name).replace(/[^A-Za-z]/g,'').toUpperCase()]=r; });
+        var n=0;
+        list.forEach(function(r){
+          var code=String(get(r,['empcode','emp_code','code','employeecode'])).trim().toUpperCase(), nm=String(get(r,['name','staffname','nameofstaff','nameofthestaff'])).replace(/[^A-Za-z]/g,'').toUpperCase();
+          var rec=(code&&byCode[code])||(nm&&byName[nm]); if(!rec) return;
+          var patch={}, v;
+          if((v=get(r,['subject','subjecttaught','sub']))) patch.subject=String(v).trim();
+          if((v=get(r,['section','group','subjectgroup']))) patch.section=String(v).trim().toUpperCase();
+          if((v=get(r,['category','cat']))) patch.category=String(v).trim();
+          if((v=get(r,['mobile','mobno','mobileno','phone']))) patch.mob=String(v).replace(/\D/g,'').slice(-10);
+          if((v=get(r,['dor','dateofretirement','retirement']))){ var d=iso1(v); if(d) patch.dor=d; }
+          if((v=get(r,['qualifications','qualification','approvedqualifications']))) patch.qual=String(v).trim();
+          var pv=get(r,['previousservice','prevservice','previousschool','prevschool','previous']);
+          if(pv){
+            var pr=[];
+            if(typeof pv==='object'){ (Array.isArray(pv)?pv:[pv]).forEach(function(q){ var fr=iso1(q.from||q.start||q.fromDate||''), to=iso1(q.to||q.end||q.toDate||''); pr.push({inst:q.school||q.inst||q.institution||q.name||'', desig:q.desig||q.designation||'', from:fr, to:to}); }); }
+            else String(pv).split(/;|\n/).forEach(function(part){ var ds=isos(part); var inst=part.replace(/\[.*?\]/g,'').replace(/\(.*?\d{4}.*?\)/g,'').replace(/\s+/g,' ').trim(); if(ds.length||inst) pr.push({inst:inst, desig:'', from:ds[0]||'', to:ds[1]||''}); });
+            if(pr.length) patch.prev=pr;
+          }
+          if(Object.keys(patch).length){ setMeta(rec.key,patch); n++; }
+        });
+        alert(n ? 'Imported details for '+n+' staff member(s) from the Staff Pattern file.' : 'No matching staff found in that file (matched by Emp Code, then by name). Nothing was changed.');
+        expcPersonChange();
+      }catch(e){ alert('Could not read that file: '+e.message); }
+    };
+    rd.readAsText(f);
+  };
   window.expcRender = function(){
     var c=$('expc-container'); if(!c) return;
     if(!CUR.length){ c.innerHTML='<div class="ps-hint">No staff found in this category yet.</div>'; return; }
@@ -3836,9 +3962,9 @@ const _pc=window.paraCfgChange; window.paraCfgChange=function(){ const r=_pc.app
     var shared={ issue:$('expc-issue').value||todayISO(), to:$('expc-to').value, present:$('expc-present').checked, conduct:$('expc-conduct').value, purpose:$('expc-purpose').value.trim(), memo:$('expc-memo').value.trim() };
     $('expc-to').disabled = shared.present;
     if(rec){
-      c.innerHTML = wrap(rec, Object.assign({}, shared, {from:$('expc-from').value, gender:$('expc-gender').value, parent:$('expc-parent').value.trim(), prev:PREV.map(function(p){ return {inst:p.inst,desig:p.desig,from:p.from,to:p.to}; })}));
+      c.innerHTML = wrap(rec, Object.assign({}, shared, {from:$('expc-from').value, gender:$('expc-gender').value, parent:$('expc-parent').value.trim(), extra:(rec.cat==='reg' ? {subject:$('expc-subject').value.trim(), section:$('expc-section').value, category:$('expc-category').value, mob:$('expc-mob').value.trim(), qual:$('expc-qual').value.trim(), dob:$('expc-dob').value, dor:$('expc-dor').value||dorFromDob($('expc-dob').value)} : null), prev:PREV.map(function(p){ return {inst:p.inst,desig:p.desig,from:p.from,to:p.to}; })}));
     } else {
-      c.innerHTML = CUR.map(function(r){ var m=getMeta(r.key); return wrap(r, Object.assign({}, shared, {from:effFrom(r), gender:m.gender||r.gender||'', parent:m.parent||'', prev:effPrev(r)})); }).join('');
+      c.innerHTML = CUR.map(function(r){ var m=getMeta(r.key); return wrap(r, Object.assign({}, shared, {from:effFrom(r), gender:m.gender||r.gender||'', parent:m.parent||'', extra:(r.cat==='reg' ? regExtra(r,m) : null), prev:effPrev(r)})); }).join('');
     }
   };
 
