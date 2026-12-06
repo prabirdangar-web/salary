@@ -1946,6 +1946,7 @@ function renderPayCertificate() {
   container.innerHTML = '';
   if (mode === 'single') {
     const idx = parseInt(document.getElementById('paycert-select').value) || 0;
+    if (!staffData[idx]) { container.innerHTML = '<div style="padding:20px;color:#718096">No staff data for this month.</div>'; return; }
     container.innerHTML = generatePayCertHTML(getCalculatedStaff(staffData[idx]), displayMonth);
   } else {
     let batchHTML = '';
